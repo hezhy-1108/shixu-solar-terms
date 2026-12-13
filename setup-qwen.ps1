@@ -44,7 +44,7 @@ $saveButton.Add_Click({
  }
  $inputBox.Clear()
  $form.Close()
- $port=if($env:PORT){$env:PORT}else{'3000'}
+ $port=if($env:PORT){$env:PORT}else{'3001'}
  foreach($candidate in @($port,'3001') | Select-Object -Unique){
   try{
    $page=Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:$candidate/guide.js" -TimeoutSec 2

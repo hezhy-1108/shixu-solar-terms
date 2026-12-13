@@ -1,5 +1,5 @@
 const {execFile}=require('node:child_process')
-const url='http://127.0.0.1:3000/'
+const url='http://127.0.0.1:3001/'
 function openPage(){
  console.log('时序首页 '+url)
  execFile('rundll32.exe',['url.dll,FileProtocolHandler',url],{windowsHide:true},error=>{
@@ -15,12 +15,12 @@ async function launch(){
  }
  if(response){
   if(!response.ok||!(await response.text()).includes('/school-garden.png')){
-   throw Error('3000 端口已被其他服务或旧版占用。请关闭占用此端口的服务后再次启动。')
+   throw Error('3001 端口已被其他服务或旧版占用。请关闭占用此端口的服务后再次启动。')
   }
   openPage()
   return
  }
- process.env.PORT='3000'
+ process.env.PORT='3001'
  const server=require('./server')
  server.once('error',error=>{
   console.error('启动失败。'+error.message)

@@ -236,7 +236,7 @@ const server = http.createServer(async(req,res)=>{
     json(404,{error:'未找到'})
   }catch(e){json(e.status||500,{error:e.status?e.message:'读写失败'})}
 })
-server.listen(Number(process.env.PORT||3000),'127.0.0.1',()=>console.log('时序已启动 http://127.0.0.1:'+server.address().port))
+server.listen(Number(process.env.PORT||3001),'127.0.0.1',()=>console.log('时序已启动 http://127.0.0.1:'+server.address().port))
 
 
 
