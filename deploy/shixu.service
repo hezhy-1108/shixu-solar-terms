@@ -1,0 +1,17 @@
+[Unit]
+Description=Shixu Solar Terms
+After=network.target
+
+[Service]
+Type=simple
+User=shixu
+Group=shixu
+WorkingDirectory=/opt/shixu
+EnvironmentFile=/etc/shixu.env
+ExecStart=/usr/bin/node /opt/shixu/server.js
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

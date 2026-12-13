@@ -1,0 +1,143 @@
+/* 节气故事馆 */
+body:has(.culturePage) .practiceDock{display:none}
+.culturePage .learningHero{min-height:235px;padding:clamp(22px,4vw,54px)}
+.culturePage .cultureHero h1{max-width:23em;font-size:clamp(30px,4vw,54px);line-height:1.34;margin:9px 0 13px}
+.cultureLibrary .cultureHero{display:grid;grid-template-columns:1fr minmax(250px,36%);align-items:center;gap:0 24px}
+.cultureLibrary .cultureHero h1{font-size:clamp(37px,5vw,72px);letter-spacing:.05em}
+.cultureLibrary .cultureHero p{font-size:15px;max-width:32em}
+.cultureLibrary .storyFeature{grid-column:2;grid-row:1/4;display:grid;gap:10px;padding:20px 25px;background:#fffaeeed;color:var(--solar-dark);border-radius:4px 22px 4px 4px;text-decoration:none;position:relative;z-index:1}
+.storyFeature strong{font:700 clamp(20px,2vw,29px)/1.4 var(--serif)}
+.storyFeature span{font-size:.9rem;color:var(--solar-ink)}
+.storyFeature:hover strong{text-decoration:underline;text-underline-offset:4px}
+.cultureLibrary .libraryBody{padding:24px clamp(14px,2.5vw,36px) 30px}
+.libraryBody .libraryForm{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+.libraryForm>label{flex:1 1 240px}
+.libraryForm .libraryFilters{flex:1 1 510px;gap:10px}
+.libraryForm .libraryFilters label{flex:1 1 112px}
+.libraryForm input,.libraryForm select,.libraryForm button{height:46px;padding:8px 12px;border-radius:9px;font-size:15px}
+.libraryForm input{font:inherit;font-weight:400;background:#fffdf7;color:var(--solar-dark);border:1px solid var(--solar-edge)}
+.libraryBody .libraryExamples{margin:14px 0 20px}
+.libraryBody .libraryExamples button{font-size:14px}
+.shelves{display:flex;gap:5px 20px;flex-wrap:wrap;border-bottom:1px solid var(--solar-edge)}
+.shelves button{padding:8px 2px;border-bottom:3px solid transparent;font-size:16px}
+.shelves button[aria-pressed=true]{color:var(--solar-ink);font-weight:700;border-color:currentColor}
+.libraryBody .libraryCount{font-size:14px;color:#51625a}
+.culturePage .cultureCardGrid{gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.culturePage a.cultureCard{padding:0 0 18px;gap:6px;border-radius:14px;background:#fffdf8;display:flex;flex-direction:column}
+.culturePage .cultureCard>*:not(img){margin-inline:18px}
+.culturePage .cultureCard>img{border-radius:0;aspect-ratio:2.12;object-fit:cover;margin:0 0 8px}
+.culturePage .cultureCard h3{font:700 clamp(20px,1.7vw,25px)/1.45 var(--serif)}
+.culturePage .cultureCard p{font-size:15px;line-height:1.75;flex:1;color:#46544b}
+.culturePage .cultureCard .librarySource{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.culturePage .cultureCard .cultureRead{font-size:14px}
+.culturePage .cultureReading{padding:0 clamp(18px,4vw,55px) 28px;background:#fffdf6;overflow:visible}
+.readerTools{position:sticky;top:0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fffdf6f7;z-index:4;padding:12px 0;margin-bottom:24px}
+.readerTools span{margin-right:auto;color:var(--solar-ink);font-size:14px}
+.readerTools button{border:1px solid var(--solar-edge);background:var(--solar-tint);border-radius:8px;font-size:14px}
+.readerTools button[aria-pressed=true]{color:white;background:var(--solar-ink)}
+.readerTools progress{display:block;width:100%;height:3px;border:none;accent-color:var(--solar-ink)}
+.readerTools progress::-webkit-progress-bar{background:var(--solar-edge)}
+.readerTools progress::-webkit-progress-value{background:var(--solar-ink)}
+.cultureReading .cultureOpening{align-items:center;gap:30px;max-width:960px;margin:auto}
+.cultureReading .cultureOpening img{max-height:280px;object-fit:cover}
+.culturePage .cultureReading>section:not(.cultureCards){max-width:740px;margin:0 auto;border:0;scroll-margin-top:100px}
+.culturePage .cultureReading>section[id]{padding:22px 0 10px}
+.culturePage .cultureReading>section[id] p{font:400 19px/2.05 var(--serif);margin-top:14px;letter-spacing:.035em;white-space:pre-line;text-align:justify}
+.culturePage .cultureReading.largeText>section[id] p,.cultureReading.largeText .cultureLead{font-size:24px}
+.culturePage .cultureReading .cultureReferences{border-top:1px solid var(--solar-edge);margin-top:24px}
+.culturePage .cultureReading .readerActivity{padding:22px;background:var(--solar-tint);border-radius:12px}
+.cultureReading .cultureCards{margin-top:25px}
+body.readingFocus :is(header,.practiceDock,.learningNav,.cultureControls,.learningPager,.cultureCards,.solarAmbient,.houyaMover,.culturePage>a,.cultureOpening figure,.cultureReading>.practiceLinks){display:none!important}
+body.readingFocus .culturePage{max-width:1000px;padding-top:8px}
+body.readingFocus .cultureHero{min-height:0;padding:20px}
+body.readingFocus .cultureOpening{display:block;max-width:740px}
+body.readingFocus .cultureToc{display:none}
+body.readingFocus .cultureHero h1{font-size:32px}
+body:has(.culturePage) main{overflow:visible}
+@media(max-width:960px){
+ .culturePage .cultureCardGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cultureLibrary .cultureHero{grid-template-columns:1fr 40%}
+ .cultureLibrary .storyFeature{padding:16px}
+}
+@media(max-width:680px){
+ .culturePage .cultureCardGrid{grid-template-columns:1fr;gap:14px}
+ .cultureLibrary .cultureHero{display:block}
+ .cultureLibrary .storyFeature{margin-top:16px;gap:4px}
+ .culturePage .cultureReading>section[id] p{font-size:18px;line-height:1.95;letter-spacing:.01em}
+ .culturePage .cultureReading>section[id]{scroll-margin-top:132px}
+ .readerTools{gap:5px}
+ .readerTools span{width:100%}
+ .readerTools button{padding:6px 8px;font-size:13px}
+ .shelves{gap:3px 14px}
+ .shelves button{font-size:14px}
+ .libraryBody .libraryFilters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .libraryBody .libraryFilters button{width:100%;padding:6px;font-size:14px}
+}
+@media print{
+ body:has(.cultureReading) :is(header,.learningNav,.practiceDock,.solarAmbient,.readerTools,.cultureControls,.cultureCards,.learningPager,.cultureToc,.practiceLinks,.houyaMover,.culturePage>a,.cultureOpening figure,.cultureHero img,.cultureHero:before){display:none!important}
+ .culturePage,.culturePage .cultureHero,.culturePage .cultureReading{padding:0;min-height:0;color:black;background:white;box-shadow:none;border:0}
+ .culturePage .cultureHero h1{color:black;font-size:23pt}
+ .culturePage .cultureReading>section[id] p{font-size:13pt;line-height:1.8}
+ .culturePage .cultureReading .cultureOpening{display:block}
+ .cultureReading h2{break-after:avoid}
+}
+
+/* 馆藏检索与阅读工具 */
+#course .cultureLibrary .learningHero {grid-template-columns:minmax(0,1fr) minmax(260px,39%);gap:0 24px;min-height:222px;align-content:center}
+#course .cultureLibrary .learningHero h1 {margin:7px 0;font-size:clamp(36px,4vw,58px)}
+#course .cultureLibrary .storyFeature {background:#fffdf5f2;border-radius:16px;gap:7px;padding:20px 22px}
+#course .cultureLibrary .storyFeature strong {font-size:clamp(20px,1.9vw,27px)}
+#course .cultureLibrary .storyFeature span {color:var(--course-green);font-weight:600}
+#course .cultureLibrary .libraryBody {border:0;background:none;margin:18px 0 0;padding:0}
+#course .storySearch {padding:18px 24px;border:1px solid var(--course-line);border-radius:var(--course-radius);background:var(--course-surface)}
+#course .libraryForm {padding:0;gap:13px}
+#course .libraryForm label {font-size:14px;color:#334e40;gap:6px}
+#course .libraryForm :is(select,input,button) {height:44px;border-radius:10px}
+#course .libraryForm .libraryAsk {background:var(--course-surface);border:1px solid #bacdba;color:var(--course-green)}
+#course .libraryExamples {margin:10px 0 0;gap:6px 14px}
+#course .libraryExamples button {padding:5px 0;font-size:14px;color:#6d5038;border:0;border-radius:0;background:transparent}
+#course .libraryExamples button:hover {text-decoration:underline;text-underline-offset:4px}
+#course .resultsBar {display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:12px 0 16px}
+#course .resetLibrary {padding:4px 0;color:var(--course-green);text-decoration:underline;text-underline-offset:4px;font-size:14px}
+#course .libraryCount {margin:0}
+#course .shelves {margin:18px 0 0;gap:6px 24px;border-color:var(--course-line)}
+#course .shelves button {min-height:44px}
+#course .shelves button[aria-pressed=true] {color:var(--course-green)}
+#course .libraryBody>.libraryAsk {display:block;min-width:150px;margin:24px auto 0;background:var(--course-green);color:white;border-radius:10px;padding:10px 18px}
+#course .culturePage .cultureCard {border:1px solid var(--course-line);border-radius:16px;background:var(--course-surface)}
+#course .culturePage .cultureCard:hover {border-color:#93ae97}
+#course .culturePage .cultureCard .cultureRead {color:var(--course-green);font-weight:600}
+#course .culturePage .cultureCard .cultureGenre {color:var(--course-warm);font-size:13px}
+#course .culturePage .cultureCard .librarySource {font-size:13px}
+#course .readerTools {background:#fffef9f7}
+#course .readerTools button {min-height:40px;border-radius:9px;background:white;color:var(--course-green);border-color:#c8d5c4}
+#course .readerTools button[aria-pressed=true] {background:var(--course-green);color:white}
+#course .readerTools button:hover {border-color:var(--course-green)}
+#course .readerTools progress {margin-top:6px}
+#course .culturePage .cultureReading {padding-inline:clamp(18px,4vw,48px)}
+#course .cultureReading .cultureOpening {gap:24px;margin:14px auto 20px}
+#course .cultureToc {padding:15px 19px;border-radius:14px}
+body.readingFocus #course .cultureReading .cultureOpening {display:block}
+body.readingFocus #course .cultureHero {min-height:0;padding:18px 22px}
+body.readingFocus #course .cultureHero h1 {font-size:30px}
+@media(max-width:820px) {
+ #course .cultureLibrary .learningHero {display:block;min-height:0}
+ #course .cultureLibrary .storyFeature {margin:15px 0 0;padding:15px 18px;gap:3px}
+ #course .cultureLibrary .storyFeature strong {font-size:20px}
+ #course .cultureLibrary .storyFeature small {font-size:12px}
+ #course .storySearch {padding:16px}
+ #course .shelves {gap:6px 13px}
+}
+@media(max-width:570px) {
+ #course .shelves {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;margin-top:12px}
+ #course .shelves button:nth-child(-n+2) {grid-column:span 2}
+ #course .libraryForm .libraryFilters {flex-basis:100%}
+ #course .readerTools span {font-size:13px}
+ #course .readerTools button {padding:6px 8px}
+ #course .culturePage .cultureReading {padding-inline:15px}
+}
+@media print {
+ body:has(.cultureReading) #course .cultureHero {padding:0}
+ #course .culturePage .cultureReading {padding:0}
+}
+

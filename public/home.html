@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="在时序中读节气故事，学习种植，完成劳动任务，记录实践。">
+ <title>时序 · 二十四节气实践图志</title>
+ <link rel="stylesheet" href="/home.css">
+ <link rel="stylesheet" href="/session-menu.css">
+ <link rel="stylesheet" href="/houya.css">
+ <script src="/calendar.js" defer></script>
+ <script src="/session-menu.js" defer></script>
+ <script src="/home.js" defer></script>
+ <script src="/houya-charms.js" defer></script>
+ <script src="/houya-path.js" defer></script>
+ <script src="/houya-sprite.js" defer></script>
+ <script src="/houya.js" defer></script>
+</head>
+<body class="homePage">
+<header class="homeHeader">
+ <a href="/">时序</a>
+ <div data-session-menu><a class="homeLogin" href="/login">登录 / 注册</a></div>
+</header>
+<main>
+ <section class="seasonSpread" aria-labelledby="homeTitle">
+  <div class="homeHero">
+   <img src="/school-garden.png" alt="老师和两位同学在校园菜园里浇水、比较叶片并记录" fetchpriority="high">
+   <div class="heroCopy">
+    <p class="heroKicker">二十四节气 · 中小学劳动教育</p>
+    <h1 id="homeTitle">时序</h1>
+    <p class="homeLead">看四季流转，学田间劳作。</p>
+    <div class="heroLinks">
+     <a class="heroPrimary" href="/practice">选一项劳动 <span aria-hidden="true">→</span></a>
+     <a class="heroSecondary" href="#directory">浏览板块 <span aria-hidden="true">↓</span></a>
+    </div>
+   </div>
+  </div>
+  <div class="todayRow" aria-label="节气推荐">
+   <div class="seasonDial">
+    <button type="button" id="beforeTerm" aria-label="上一个节气">‹</button>
+    <a id="todayLink" href="/?topic=farm" aria-live="polite"><small id="seasonCue">当下节气</small><strong id="todayName"></strong></a>
+    <button type="button" id="afterTerm" aria-label="下一个节气">›</button>
+   </div>
+   <a id="todayTask" href="/practice"><small>动手实践</small><strong></strong></a>
+   <a id="todayStory" href="/?topic=story"><small>节气故事</small><strong></strong></a>
+   <a id="todayGame" href="/simulate"><small>候芽的菜园挑战</small><strong></strong></a>
+  </div>
+ </section>
+ <section class="roleHub" id="roleHub" aria-labelledby="roleTitle" hidden>
+  <div class="hubHeading"><h2 id="roleTitle"></h2><a href="/classroom">进入劳动课堂 →</a></div>
+  <div class="hubContent">
+   <div id="classSummary" class="hubPanel" aria-live="polite"></div>
+   <nav id="roleActions" class="hubActions" aria-label="常用入口"></nav>
+  </div>
+ </section>
+ <section class="directory" id="directory" aria-labelledby="directoryTitle">
+  <div class="directoryTop">
+   <h2 id="directoryTitle">探索时序</h2>
+   <div class="directoryTabs" aria-label="筛选板块" role="group"></div>
+   <label class="directorySearch" for="moduleSearch">
+    <input aria-label="查找板块" id="moduleSearch" type="search" placeholder="搜索板块或任务" maxlength="60">
+   </label>
+  </div>
+  <p id="directoryStatus" aria-live="polite"></p>
+  <div id="sectionTiles" class="tileGrid"></div>
+  <button type="button" id="resetSearch" hidden>返回常用板块</button>
+ </section>
+ <section id="studentDiscovery" hidden>
+  <div id="seasonQuiz" class="hubPanel" aria-labelledby="quizHeading">
+   <h2 id="quizHeading">节气小发现</h2>
+   <p id="quizQuestion"></p><div id="quizOptions" class="quizOptions"></div>
+   <p id="quizFeedback" aria-live="polite"></p>
+   <button type="button" id="quizNext" hidden>下一题 →</button>
+  </div>
+  <div id="discoveryCards" class="discoveryGrid"></div>
+ </section>
+</main>
+<footer class="homeFooter"><a href="/">时序</a><span>二十四节气实践图志</span><a href="#homeTitle">回到顶部 ↑</a></footer>
+</body>
+</html>

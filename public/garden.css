@@ -1,0 +1,143 @@
+.inGardenLab .workMain {width:min(94%,1400px);padding-top:18px}
+.inGardenLab .workHero {min-height:110px;margin-bottom:14px;padding:18px 26px;background-size:100% 100%,58% auto}
+.inGardenLab .workHero h1 {font-size:clamp(30px,3vw,42px);margin:4px 0 0}
+.inGardenLab .workHero p {display:none}
+#simulate {grid-template-columns:minmax(0,1.22fr) minmax(370px,1fr);gap:18px;align-items:start}
+#simulate .simChoices {
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ grid-column:1/-1;
+ gap:10px 24px;
+}
+#simulate .simChoices label {display:flex;align-items:center;gap:12px;color:var(--work-ink);font-size:15px;font-weight:650}
+#simulate .simChoices select {
+ border:1px solid #bdcdbf;
+ border-radius:10px;
+ background:var(--work-sheet);
+ font:400 15px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+ min-height:44px;
+ padding:8px 12px;
+ min-width:188px;
+}
+#simulate .workCard {padding:clamp(16px,1.6vw,25px)}
+#simulate .workCard h2 {font:700 clamp(20px,1.8vw,26px)/1.4 var(--serif);margin:0 0 14px}
+#simulate .gardenView {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.gardenView>.workHeading,.gardenView>canvas,.gardenView>.simModelInfo,.gardenView>#simStats {grid-column:1/-1}
+#simulate .gardenView>.workHeading {margin-bottom:12px;gap:5px 14px}
+#simulate #simStage {margin:0}
+#simulate .workHeading a {color:var(--work-green);font-size:14px;font-weight:600;text-decoration:none}
+#vegCanvas {display:block;width:100%;height:auto;border-radius:14px;cursor:grab;touch-action:none}
+#vegCanvas:active {cursor:grabbing}
+#simulate .zoomLabel {display:flex;align-items:center;gap:14px;padding-right:20px;margin:14px 0;color:var(--work-muted);font-size:14px}
+#simulate .zoomLabel input {min-width:0;flex:1;accent-color:var(--work-green);cursor:pointer}
+#simulate .gardenResetView,#simulate #simRoot {font-size:14px;min-height:37px;padding:7px 12px}
+#simulate .simModelInfo {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:7px 14px;margin-bottom:14px}
+#simulate .simModelInfo p {margin:0}
+#simulate #simPlantNote {grid-column:1/-1;color:var(--work-ink);font-size:15px}
+#simulate .simModelInfo p:last-child {line-height:1.6}
+#simulate #simRoot {justify-self:start;background:var(--work-wash)}
+#simulate #simRoot[aria-pressed=true],#simulate #simRoot:hover {background:var(--work-green);color:white}
+#simStats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#simStats label {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ gap:2px 6px;padding:8px 12px;background:#f4f6ef;border-radius:10px;font-size:14px;
+}
+#simStats meter {width:100%;min-width:0;grid-row:2;grid-column:1/-1}
+#simStats output {font-variant-numeric:tabular-nums}
+#simulate .gardenCoach {
+ position:relative;
+ display:grid;
+ align-items:center;
+ grid-template-columns:minmax(132px,38%) minmax(0,1fr);
+ gap:8px;
+ border-radius:15px;
+ padding:12px 16px 12px 0;
+ margin-bottom:20px;
+ background:radial-gradient(ellipse 24% 47% at 18% 50%,#fff9d9e0,#fff8dc78 93%,transparent 95%),linear-gradient(120deg,#e0edd6,#f0f4e7);
+ color:#184b37;
+}
+#simulate .gardenCoach.hasProblem {
+ background:radial-gradient(ellipse 24% 47% at 18% 50%,#fffdeee0,#fffdf078 93%,transparent 95%),linear-gradient(120deg,#f2dcac,#fff6e4);
+ color:#754620;
+}
+#simulate .gardenCoach h3 {margin:0;font-size:21px;color:inherit}
+#simulate .gardenPortrait {width:100%;padding:0;background:transparent;border:0;margin:0;min-width:0}
+#simulate .gardenPortrait .houyaPortrait {width:111%;margin-left:-5.5%}
+#simulate #gardenSpeech {font-size:15px;line-height:1.7;margin:6px 0 12px;text-wrap:pretty}
+#gardenActions {display:flex;flex-wrap:wrap;gap:7px}
+#gardenActions button {padding:8px 11px;min-height:40px;text-align:left;border-color:#c8d5ba;font-size:14px}
+#gardenActions button:only-child,#simulate #gardenActions button:hover {color:white;background:var(--work-green);border-color:var(--work-green)}
+#simulate #simOps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#simulate #simOps button {width:100%;text-align:center;padding:10px 4px;min-height:45px;border:1px solid #c9d7c9;color:var(--work-green);background:#f7f9f2}
+#simulate #simOps button:disabled {opacity:.5;cursor:default}
+#simulate #simOps button[data-act=reset] {color:#8f4a2b;background:var(--work-sheet);border-color:#e0cfbf}
+#simulate #simOps button[data-act=next],#simulate #simOps button:enabled:hover {background:var(--work-green);color:white;border-color:var(--work-green)}
+#simulate #simOps button[data-act=next]::after {content:"→";margin-left:4px}
+#simulate #simOps button[data-act=harvest]:enabled {background:#f9e5b8;border-color:#d9bc84;color:#653f1d}
+#simulate #simOps button[data-act=harvest]:enabled:hover {background:#f3d694}
+#simulate #simHint {margin:16px 0 0;padding:12px 16px;border-radius:10px;background:var(--work-wash);font-size:15px;line-height:1.65}
+.simIncident {padding:16px 18px;margin-top:16px;border:1px solid #e6d2b1;border-radius:14px;background:#fff7e9}
+.simIncident h3 {margin:0 0 8px;color:#784321}
+.simIncident h4 {margin:10px 0 0}
+.simIncident p {margin:5px 0 12px;font-size:15px}
+.simIncident a {font-size:14px}
+#simTrend {scroll-margin-top:90px}
+#simTrend .fine {font-size:14px}
+#simChart {display:block;width:100%;height:auto;background:#fcfdf7;border-radius:10px;margin:14px 0}
+#simReadings {list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
+#simReadings li {background:#f7f8f2;border-left:3px solid var(--series);padding:8px 11px;border-radius:0 8px 8px 0}
+#simLog {list-style:none;padding:0 0 0 6px;margin:6px 0 15px}
+#simLog li {position:relative;padding:0 0 14px 19px;border-left:1px solid #cfddca;line-height:1.65;color:#415e4c;font-size:15px}
+#simLog li:first-child {font-weight:600;color:var(--work-green)}
+#simLog li:before {content:"";width:9px;height:9px;border-radius:50%;position:absolute;top:8px;left:-5px;background:#98aa91}
+#simLog li:first-child:before {background:var(--work-green);box-shadow:0 0 0 4px #eef4e7}
+#simLog li:last-child {border-color:transparent}
+@media(max-width:980px) {
+ #simulate {grid-template-columns:minmax(0,1fr) minmax(330px,.8fr);gap:12px}
+ #simulate .gardenCoach {grid-template-columns:minmax(100px,35%) minmax(0,1fr);padding-right:12px}
+ #simulate .gardenCoach h3 {font-size:18px}
+ #simulate #gardenSpeech {font-size:14px}
+ #simulate #simOps button {font-size:14px}
+ #simulate #simOps button[data-act=next]::after {display:none}
+ #simStats label {font-size:13px}
+}
+@media(max-width:830px) {
+ .inGardenLab .workMain {width:92%}
+ #simulate {grid-template-columns:minmax(0,1fr)}
+ #simulate .gardenCoach {grid-template-columns:minmax(105px,30%) minmax(0,1fr)}
+ #simulate .gardenPortrait .houyaPortrait {max-width:175px;margin:auto;width:100%}
+ #simulate .simChoices {display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr)}
+ #simulate .simChoices label {display:grid;gap:5px;min-width:0;font-size:14px}
+ #simulate .simChoices select {width:100%;min-width:0;font-size:14px;padding:7px 6px}
+}
+@media(max-width:680px) {
+ .inGardenLab .workHero {padding:12px 17px;min-height:0;margin-bottom:8px}
+ .inGardenLab .workHero h1 {font-size:27px}
+ .inGardenLab .workHeadline {display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:16px;width:100%}
+ .inGardenLab .workHeadline #sectionLabel {display:none}
+ .inGardenLab .workKicker .solar-label {padding:0;border:none}
+ #simulate {gap:9px;grid-template-columns:minmax(0,1fr) auto}
+ #simulate .gardenView,#simulate .gardenControls {display:contents}
+ #simulate .gardenControls>*,#simulate .observationLog,#simTrend {grid-column:1/-1}
+ #simulate .gardenView>.workHeading {margin:4px 0 0}
+ #simulate #simStage {font-size:19px}
+ #simulate .gardenCoach {grid-row:4;padding-block:11px;margin:2px 0}
+ #simulate .gardenControls>h2 {margin:6px 0 0}
+ #simulate .zoomLabel {margin:0;padding-right:4px}
+ #simulate .simModelInfo {margin:0;gap:4px 10px}
+ #simulate .simModelInfo p:last-child {font-size:12px}
+ #simulate #simPlantNote {display:none}
+ #simulate #simOps {gap:7px}
+ #simulate #simOps button {padding:8px 3px}
+ #simulate #simHint {margin:3px 0}
+ #simulate #simIncident {margin:0}
+ #simStats {gap:5px}
+ #simStats label {font-size:12px;padding:7px 6px}
+ #simReadings {font-size:13px}
+}
+@media(max-width:390px) {
+ #simulate .gardenCoach {grid-template-columns:94px minmax(0,1fr)}
+ #simulate #gardenActions button {font-size:13px;padding:8px}
+ #simReadings {grid-template-columns:1fr}
+}

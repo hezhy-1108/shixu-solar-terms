@@ -1,0 +1,175 @@
+.houyaWidget {
+ --houya-ink:#284434;--houya-paper:#fffaf0;--houya-border:#cbd8c4;
+ position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
+ z-index:36;pointer-events:none;color:var(--houya-ink);font:14px/1.45 "Microsoft YaHei",system-ui,sans-serif;
+}
+.houyaWidget [hidden] {display:none!important}
+.houyaWidget button,.houyaWidget a,.houyaWidget input {pointer-events:auto}
+.houyaMover {position:fixed;top:0;left:0;pointer-events:none;width:84px}
+.houyaLauncher {
+ width:84px;display:grid;justify-items:center;padding:0 3px 5px;border:1px solid var(--houya-border);
+ border-radius:24px;background:linear-gradient(155deg,#fffdf5f0,#efe8d7ef);color:var(--houya-ink);
+ cursor:pointer;box-shadow:0 8px 20px #223b2d24;font:inherit;font-size:13px;line-height:1.2;
+}
+.houyaLauncher:hover {border-color:#79946e}
+.houyaLauncher>span {margin-top:-4px;font-weight:700}
+.houyaMover.is-roaming .houyaLauncher {border-color:transparent;background:transparent;box-shadow:none}
+.houyaMover.is-roaming .houyaLauncher>span {visibility:hidden}
+.houyaMover.is-walking .houyaLauncher {pointer-events:none}
+.houyaMover.is-walking .houyaLauncher:focus-visible {outline:none}
+.houyaMover.is-roaming .houyaLauncher:focus-visible {outline:2px solid #467b58;outline-offset:1px}
+.houyaMover[data-step=start] .houyaIllustrated {animation:houya-start .14s ease-in both}
+.houyaMover[data-step=land] .houyaIllustrated {animation:houya-stop .33s ease-out both}
+.houyaMover:is([data-step=start],[data-step=land]) [data-pose=idle] .houyaFrame {animation:none}
+.houyaMover.is-roaming::before {
+ content:"";position:absolute;left:32%;width:36%;top:75%;height:6px;border-radius:50%;
+ background:radial-gradient(ellipse,#19352647,transparent 70%);pointer-events:none
+}
+.houyaMini {display:block;width:76px;height:83px;object-fit:contain}
+.houyaCanvas {filter:drop-shadow(0 3px 4px #4a463237)}
+.houyaOffer {
+ position:absolute;right:0;bottom:106px;width:min(250px,calc(100vw - 36px));padding:9px 12px;text-align:left;
+ background:var(--houya-paper);color:var(--houya-ink);border:1px solid var(--houya-border);border-radius:11px;
+ box-shadow:0 8px 22px #1c37241b;cursor:pointer;font:inherit;
+}
+.houyaPanel {
+ position:absolute;right:0;bottom:108px;width:min(365px,calc(100vw - 28px));max-height:min(540px,calc(100dvh - 124px));
+ overflow:auto;pointer-events:auto;padding:14px 15px;border:1px solid var(--houya-border);border-radius:16px;
+ background:var(--houya-paper);box-shadow:0 15px 38px #223b2d3d;
+}
+.houyaPanelHeader,.houyaForm,.houyaSettings {display:flex;gap:8px;align-items:center}
+.houyaPanelHeader {justify-content:space-between}
+.houyaPanelHeader strong {font-size:1.16rem}
+.houyaPanel p {overflow-wrap:anywhere;margin:8px 0}
+.houyaPanel button,.houyaGestures button,.houyaPractice button {
+ border:1px solid #a8bba1;border-radius:8px;background:#f2f5e8;color:#254333;padding:5px 8px;
+ cursor:pointer;font:inherit;text-align:left
+}
+.houyaPanel button:hover,.houyaGestures button:hover,.houyaPractice button:hover {background:#e2ecd9}
+.houyaPanel button:disabled {opacity:.65;cursor:wait}
+.houyaForm {margin:9px 0;align-items:stretch}
+.houyaForm input {width:100%;min-width:0;border:1px solid #a8bba1;border-radius:8px;padding:6px 9px;font:inherit}
+.houyaForm button {white-space:nowrap}
+.houyaPanel a {color:#254333;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.houyaShortcuts,.houyaSettings {display:flex;flex-wrap:wrap;gap:6px 9px}
+.houyaShortcuts {align-items:center}
+.houyaReply {white-space:pre-wrap}
+.houyaReply a {display:block;margin:4px 0}
+.houyaSettings {margin-top:11px;padding-top:10px;border-top:1px solid var(--houya-border)}
+.houyaStageArt {max-width:min(100%,300px);width:100%;touch-action:pan-y;cursor:grab;user-select:none}
+.houyaStageArt img {pointer-events:none}
+.houyaStageArt:focus-visible,.houyaGestures button:focus-visible,.houyaPractice button:focus-visible,.houyaWidget :focus-visible {
+ outline:3px solid #a16624;outline-offset:2px
+}
+.houyaStageArt:active {cursor:grabbing}
+.houyaPortrait {display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.houyaGestures {display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:8px 0}
+.houyaGestures button {font-size:.78rem;white-space:nowrap}
+.houyaIllustrated {position:relative;isolation:isolate;display:block;overflow:visible}
+.houyaPortrait.houyaIllustrated {max-width:300px;margin:auto}
+.houyaFacing {position:relative;width:100%;height:100%;transform:scaleX(var(--turn,1))}
+.houyaFrame {
+ display:block;width:100%;height:100%;object-fit:contain;transform-origin:center 90%;
+ filter:drop-shadow(0 4px 5px #172e244a)
+}
+.houyaCharm {
+ position:absolute;right:18%;top:12%;width:clamp(21px,16%,47px);aspect-ratio:1;
+ filter:drop-shadow(0 1px 1px #ffffe2ae);transform:rotate(9deg);pointer-events:none
+}
+.houyaMini .houyaCharm {right:11%;top:9%;width:21px}
+.houyaGestureSpark {
+ position:absolute;right:17%;top:20%;color:#dcb751;text-shadow:0 1px 2px #fff7d4;
+ font-size:clamp(16px,5vw,33px);pointer-events:none
+}
+.houyaMini .houyaGestureSpark {right:1%;top:34%;font-size:18px}
+.houyaIllustrated[data-phase=contact] .houyaGestureSpark {left:22%;right:auto;top:11%;color:#ffcf5a;text-shadow:0 0 4px #724d15}
+.houyaIllustrated[data-phase=contact] .houyaGestureSpark::before,
+.houyaIllustrated[data-phase=contact] .houyaGestureSpark::after {
+ content:"";position:absolute;top:53%;left:50%;width:1.25em;height:1.25em;
+ border:2px solid #ffc96e;border-radius:50%;animation:houya-clap .28s ease-out both
+}
+.houyaIllustrated[data-phase=contact] .houyaGestureSpark::after {animation-delay:.06s;border-color:#fff5bd}
+.houyaIllustrated[data-pose=idle] .houyaFrame {animation:houya-breathe 3.5s ease-in-out infinite}
+.houyaIllustrated[data-pose=walk] .houyaCharm {animation:houya-charm-swing .47s ease-in-out infinite alternate}
+.houyaPortrait[data-pose=walk] .houyaFacing {animation:houya-pace 1.8s ease-in-out both}
+.houyaIllustrated[data-phase=prepare] .houyaFrame {animation:houya-prepare .18s ease-out both}
+.houyaIllustrated[data-phase=contact] .houyaFrame {animation:houya-contact .28s ease-out both}
+.houyaIllustrated[data-phase=recoil] .houyaFrame {animation:houya-recoil .26s ease-out both}
+.houyaIllustrated[data-phase=greet] .houyaFrame {animation:houya-greet .33s ease-in-out 2 alternate}
+.houyaIllustrated[data-phase=reach] .houyaFrame {animation:houya-lean .26s ease forwards}
+.houyaIllustrated[data-phase=present] .houyaFrame {animation:houya-present .46s ease-out both}
+.houyaIllustrated[data-phase=study] .houyaFrame {animation:houya-study 2.4s ease-in-out infinite}
+.houyaIllustrated[data-phase=lift] .houyaFrame {animation:houya-hop .47s ease-out}
+.houyaIllustrated[data-phase=land] .houyaFrame {animation:houya-recoil .26s ease-out}
+.houyaIllustrated[data-phase=settle] .houyaFrame {animation:houya-study .38s ease-out}
+.houyaIllustrated :is(.houyaCharm,.houyaGestureSpark) {line-height:1}
+.houyaGestureSpark:not(:empty) {animation:houya-spark .7s ease-out both}
+.houyaLeafCard {
+ margin:9px 0 5px;padding:9px 11px;max-width:100%;text-align:left;
+ border:1px solid #baccad;border-radius:11px;background:var(--leaf-paper,#edf3db);color:#274335;font-size:.84rem;
+}
+.houyaLeafCard[hidden] {display:none}
+.houyaLeafCard p {margin:4px 0;line-height:1.53}
+.houyaLeafCard a {text-decoration:underline;text-underline-offset:3px}
+.houyaPractice {
+ width:100%;padding:12px;margin:6px 0;text-align:left;background:#f6f6e9;border-radius:13px;
+ border:1px solid #c8d6b7;color:#294635;font-size:14px;line-height:1.55;scroll-margin-block:12px
+}
+.houyaPractice[hidden],.houyaPractice [hidden] {display:none!important}
+.houyaChoices {display:grid;gap:6px;margin:9px 0}
+.houyaChoices button {width:100%;background:#fffefa}
+.houyaPractice button:disabled {cursor:default;opacity:.62}
+.houyaPractice .is-correct:disabled {opacity:1;background:#d8edc7;color:#193e2c;border-color:#598457}
+.houyaPractice .is-correct::before {content:"✓ ";font-weight:700}
+.houyaPractice p {margin:7px 0}
+.houyaPractice p:empty {display:none}
+.houyaQuizBar {display:flex;justify-content:flex-end;gap:6px}
+.houyaQuizBar button:first-child {background:#335d46;color:white}
+.houyaPoint {
+ position:fixed;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+ border:2px solid #386643;background:#f7ffe687;box-shadow:0 0 0 2px #fff9ed,0 3px 8px #122e2347
+}
+.houyaPoint::before {content:"";position:absolute;inset:7px;border-radius:50%;background:#386643}
+.houyaSummonHint {
+ position:absolute;right:0;bottom:102px;width:min(285px,calc(100vw - 28px));margin:0;padding:8px 11px;
+ background:#fcf7e7;color:#254333;border:1px solid #bdcaaa;border-radius:9px;pointer-events:none;
+}
+@keyframes houya-start {to{transform:translateY(2px)}}
+@keyframes houya-stop {0%{transform:translateY(-2px)}40%{transform:translateY(1px)}100%{transform:translateY(0)}}
+@keyframes houya-clap {from{transform:translate(-50%,-50%) scale(.5)}to{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+@keyframes houya-breathe {50%{transform:scaleY(1.009)}}
+@keyframes houya-charm-swing {to{transform:rotate(-12deg) translateY(-2px)}}
+@keyframes houya-pace {
+ 0%,100%{transform:scaleX(var(--turn,1)) translateX(0)}
+ 47%{transform:scaleX(var(--turn,1)) translateX(15%);animation-timing-function:step-end}
+ 50%{transform:scaleX(calc(-1 * var(--turn,1))) translateX(-15%);animation-timing-function:ease-in-out}
+ 99%{transform:scaleX(calc(-1 * var(--turn,1))) translateX(0);animation-timing-function:step-end}
+}
+@keyframes houya-hop {40%{transform:translateY(-12px) scale(1.025)}}
+@keyframes houya-prepare {to{transform:translateX(-1px) scale(.985,.967) rotate(-2deg)}}
+@keyframes houya-contact {0%{transform:translateY(2px) scale(.985)}38%{transform:translateY(-5px) scale(1.055) rotate(2deg)}100%{transform:scale(1.025)}}
+@keyframes houya-recoil {0%{transform:translateY(1px) scale(1.04,.95)}60%{transform:translateY(-1px) scale(.995,1.012)}}
+@keyframes houya-greet {to{transform:translateY(-2px) rotate(2.5deg)}}
+@keyframes houya-lean {to{transform:translateY(2px) rotate(-3deg)}}
+@keyframes houya-present {45%{transform:translateY(-3px) scale(1.032) rotate(2deg)}}
+@keyframes houya-study {50%{transform:translateY(2px) rotate(-1.5deg)}}
+@keyframes houya-spark {0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.25)}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .houyaIllustrated .houyaFrame,.houyaIllustrated .houyaFacing,.houyaIllustrated .houyaCharm,.houyaGestureSpark {animation:none!important}
+ .houyaIllustrated[data-phase=contact] .houyaGestureSpark::before,.houyaIllustrated[data-phase=contact] .houyaGestureSpark::after {display:none}
+}
+@media(max-width:760px){
+ #askPage :is(.houyaGestures,.houyaPractice,.houyaLeafCard) {grid-column:1/-1}
+}
+@media(max-width:680px){
+ .houyaWidget {right:9px;bottom:10px}
+ .houyaLauncher,.houyaMover {width:64px}
+ .houyaMini {width:56px;height:61px}
+ .houyaOffer,.houyaPanel {bottom:82px}
+ .houyaPanel {max-height:calc(100dvh - 98px)}
+ .houyaStageArt {max-width:157px}
+ .houyaGestures {gap:4px}
+ .houyaGestures button,.houyaPanel button,.houyaPractice button {padding:7px 9px;min-height:38px}
+ .houyaPanel input {font-size:16px}
+}
+@media print {.houyaWidget,.houyaGestures,.houyaPractice {display:none!important}}

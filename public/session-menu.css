@@ -1,0 +1,134 @@
+:root{
+ --site-green:#184d3b;
+ --site-edge:#dedfd3;
+ --site-ink:#20392f;
+ --site-accent:#a55532;
+ --site-serifs:"Songti SC","STSong","SimSun",serif;
+}
+:root body>header.siteHeader{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;
+ padding:0 max(4vw,calc((100vw - 1450px)/2));min-height:74px;gap:20px;
+ background:#fffef8;color:var(--site-ink);border:0;border-bottom:1px solid var(--site-edge);
+ font:15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;position:relative;z-index:30
+}
+.siteHeader a,.siteDirectory a{color:inherit;text-decoration:none}
+.siteHeader .siteMark{display:flex;align-items:center;gap:11px;flex:none;color:#184836}
+.siteMark span{font:700 33px/1.15 "STKaiti","KaiTi",var(--site-serifs);letter-spacing:.09em}
+.siteEmblem{display:block;width:36px;height:36px;position:relative;background:radial-gradient(circle at 51% 28%,#d9903f 0 21%,transparent 22%);overflow:hidden;border-radius:50%}
+.siteEmblem::before,.siteEmblem::after{position:absolute;content:"";width:37px;height:23px;top:15px;border-radius:0 100% 0 100%;background:#2e624a;left:-8px;transform:rotate(6deg)}
+.siteEmblem::after{left:10px;top:15px;background:#769450;transform:scaleX(-1) rotate(8deg);box-shadow:0 -2px 0 1px #fffef8}
+:root header.siteHeader nav.siteNav{display:flex;align-items:stretch;align-self:stretch;justify-content:center;gap:clamp(17px,2.3vw,38px);margin:0;width:auto;order:0;flex:none}
+:root .siteHeader .siteNav a{display:flex;align-items:center;white-space:nowrap;color:#34463b;font-size:15px;font-weight:500;padding:0 2px;position:relative;border:0}
+.siteHeader .siteNav a:after{content:"";position:absolute;bottom:0;height:3px;inset-inline:0;border-radius:4px;background:#23614a;transform:scaleX(0);transition:transform .18s}
+:root .siteHeader .siteNav a[aria-current],:root .siteHeader .siteNav a:hover{color:#17523d;font-weight:700}
+.siteHeader .siteNav a:is([aria-current],:hover):after{transform:scaleX(1)}
+.siteTools{display:flex;align-items:center;gap:14px;min-width:0}
+.siteTools button,.siteDirectory button{font:inherit;color:inherit;cursor:pointer}
+.siteHeader .siteBrowse,.siteHeader #fullscreen{display:flex;align-items:center;justify-content:center;min-height:42px;gap:10px;border:1px solid transparent;color:#284638;padding:7px 10px;font-size:14px;background:transparent;border-radius:10px;white-space:nowrap}
+.siteHeader .siteBrowse:hover,.siteHeader #fullscreen:hover{background:#f0f3e9;border-color:var(--site-edge)}
+.siteHeader #fullscreen{font-size:0;gap:0;width:38px;padding:0}
+.siteHeader #fullscreen:before{content:'⛶';font:21px/1 sans-serif}
+.gridIcon{display:block;width:6px;height:6px;border:1.5px solid currentColor;border-radius:1.5px;box-shadow:8px 0,0 8px,8px 8px;margin:0 8px 8px 0}
+.siteHeader .homeLogin,.sessionMenu>summary{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;list-style:none;padding:9px 16px;min-height:42px;
+ background:#184d3b;color:#fffefa;border:1px solid #184d3b;border-radius:11px;font-size:14px;white-space:nowrap}
+.siteHeader .homeLogin:hover,.sessionMenu>summary:hover{background:#103e2e}
+[data-session-menu],.sessionMenu{position:relative;min-width:0}
+.sessionMenu>summary::-webkit-details-marker{display:none}
+.sessionName{max-width:8em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.sessionRole{font-size:12px;border-left:1px solid #ffffff63;padding-left:8px;color:#efeacb}
+.sessionMenu>summary:after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 2px}
+.sessionMenu[open]>summary:after{transform:rotate(225deg);margin-top:3px}
+.sessionOptions{position:absolute;right:0;top:calc(100% + 8px);z-index:30;display:grid;min-width:174px;padding:7px;background:#fffef9;color:#244236;border:1px solid #d7dfd1;border-radius:14px;box-shadow:0 10px 26px #12251e24}
+.siteHeader .sessionOptions :is(a,button){display:block;text-align:left;padding:11px 14px;border:0;border-radius:8px;background:none;color:inherit;text-decoration:none;white-space:nowrap;font:inherit;cursor:pointer}
+.siteHeader .sessionOptions :is(a,button):is(:hover,:focus-visible){background:#e7efe5}
+.siteHeader .sessionOptions button:last-of-type{color:#93482d}
+.sessionOptions button:disabled{opacity:.6;cursor:wait}
+.sessionOptions p{margin:0;padding:5px 8px;font-size:.76rem;color:#8b3f30}
+.sessionOptions p:empty,[data-session-menu] [hidden]{display:none!important}
+html:has(.siteDirectory[open]){overflow:hidden}
+dialog.siteDirectory{color:#20392f;padding:clamp(18px,3vw,36px);background:#fffdf6;width:min(930px,94vw);max-width:94vw;max-height:88dvh;position:fixed;inset:0;margin:auto;border:1px solid #f1efe1;border-radius:22px;box-shadow:0 26px 84px #081e2440}
+.siteDirectory::backdrop{background:#122e28a3;backdrop-filter:blur(4px)}
+.directoryHeading,.siteShortcuts{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.siteDirectory .directoryHeading h2{font:700 32px/1.2 var(--site-serifs);margin:0}
+.siteDirectory .closeDirectory{width:42px;height:42px;border-radius:50%;border:1px solid #ced6c6;background:#fffef8;padding:0;font:26px/1 sans-serif}
+.siteSections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:22px 0 18px}
+.siteSections h3{font-weight:600;font-size:14px;line-height:1.6;color:#85512e;letter-spacing:.06em;margin:0 0 6px;border-bottom:1px solid var(--site-edge);padding:0 0 10px}
+.siteSections a{display:flex;align-items:center;gap:12px;padding:9px 6px;border-radius:10px;font-size:16px;min-height:58px}
+.siteSections img{width:53px;height:42px;border-radius:8px;object-fit:cover}
+.siteSections a[aria-current],.siteDirectory a:hover,.siteDirectory button:hover{background:#eaf0e4;color:#174634}
+.siteSections a[aria-current]{font-weight:700}
+.siteShortcuts{justify-content:flex-start;gap:7px;padding-top:15px;border-top:1px solid var(--site-edge)}
+.siteShortcuts a{padding:8px 14px;font-size:14px;border-radius:8px}
+.siteShortcuts a[href="/assistant"]{background:var(--site-green);color:white}
+.siteHeader :focus-visible,.siteDirectory :focus-visible{outline:3px solid #cb8937;outline-offset:3px}
+:root body #topics.subjectBar{padding:9px 4vw;display:flex;justify-content:center;background:#f1f2e9;border-bottom:1px solid #dce3d5;gap:7px;flex-wrap:wrap}
+:root #topics.subjectBar button{border-radius:9px;color:#365246;font:500 14px/1.5 "Microsoft YaHei",sans-serif;min-height:38px;padding:7px 16px}
+:root #topics.subjectBar button:hover{background:#fffdf6}
+:root #topics.subjectBar button.active{color:white;background:var(--solar-ink,#184d3b)}
+:root body #topics.subjectBar:empty,:root body.readingFocus #topics.subjectBar{display:none}
+@media(max-width:1200px){
+ .siteTools{gap:7px}
+ :root body>header.siteHeader{padding-inline:3vw;gap:12px}
+ :root header.siteHeader nav.siteNav{gap:16px}
+ .sessionName{max-width:5em}
+ .siteHeader #fullscreen{display:none}
+}
+@media(max-width:990px){
+ :root body>header.siteHeader{min-height:64px}
+ :root header.siteHeader nav.siteNav{display:none}
+ .siteHeader .siteMark span{font-size:30px}
+ .siteHeader .siteBrowse{background:#f1f4ec;border-color:#dfe7d9}
+ .siteHeader .siteMark{gap:7px}
+ .siteEmblem{width:34px;height:34px}
+ .siteHeader #fullscreen{display:flex}
+}
+@media(max-width:690px){
+ .siteDirectory .siteSections{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .siteSections section:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+ .siteSections section:last-child h3{grid-column:1/-1}
+ .siteSections a{min-height:48px;font-size:14px;gap:7px;padding:6px 1px}
+ .siteSections img{width:32px;height:32px;border-radius:7px}
+ .siteDirectory .directoryHeading h2{font-size:26px}
+ .siteHeader .siteBrowse,.siteHeader .homeLogin,.sessionMenu>summary{padding:7px 11px;font-size:13px;min-height:40px}
+ .sessionRole,.siteHeader #fullscreen{display:none}
+ .siteTools{gap:8px}
+ .siteShortcuts{gap:4px;justify-content:space-around;padding-top:12px}
+ .siteShortcuts a{padding:8px 10px}
+ :root body #topics.subjectBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:6px 3vw}
+ :root #topics.subjectBar button{font-size:13px;padding:5px 0;min-height:36px}
+}
+@media(max-width:370px){
+ .siteSections img,.siteHeader .siteEmblem{display:none}
+ .sessionName{max-width:4em}
+}
+@media print{.siteHeader,.subjectBar,.siteDirectory{display:none!important}}
+@media(prefers-reduced-motion:reduce){.siteHeader .siteNav a:after{transition:none}}
+
+body.gate{background:#f4f3e9;padding:clamp(16px,4vw,60px)}
+.gate .entry{width:min(970px,100%);background:#fffef9;border-radius:24px;box-shadow:0 18px 60px #203e291c;border:1px solid #d8dece}
+.gate .entry .identity{background:linear-gradient(0deg,#11392eed,transparent 88%),url('/school-garden.png') 78% 50%/cover;justify-content:flex-end;min-height:500px;padding:40px}
+.gate .identity h1{font-family:"STKaiti","KaiTi",serif;font-size:78px}
+.gate .entry .account{padding:clamp(22px,3.3vw,46px)}
+.gate .account h2{font:700 32px/1.35 var(--site-serifs);margin:20px 0}
+.gate .account form{gap:14px}
+.gate .account input:not([type=radio]){border-radius:10px;min-height:46px;border:1px solid #c7d2c7;background:white}
+.gate #submit,.gate #toggle{width:100%;border-radius:11px;padding:11px;background:#184d3b;color:white}
+.gate #toggle{background:transparent;color:#184d3b;margin-top:6px}
+.gate #toggle:hover{background:#edf2e8}
+.gate .roleChoice:has(:checked){background:#ecf5e8;border-color:#184d3b}
+.gate .roleChoice input{accent-color:#184d3b}
+body:has(.accountPrefs){background:#f8f7ef}
+body:has(.accountPrefs) .workMain{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;max-width:1120px;align-items:start}
+body:has(.accountPrefs) .workMain .workHero{background:linear-gradient(90deg,#14392ee0,#14392e70),var(--solar-image) center/cover;color:white;min-height:260px;border-radius:19px}
+body:has(.accountPrefs) #accountName{overflow-wrap:anywhere;color:white}
+body:has(.accountPrefs) .accountPrefs{margin:0;background:#fffefa;border-radius:19px;padding:24px}
+@media(max-width:760px){
+ .gate .entry,body:has(.accountPrefs) .workMain{grid-template-columns:1fr}
+ .gate .entry .identity{min-height:130px;padding:18px 24px;background-position:70% 42%}
+ .gate .identity h1{font-size:48px}
+ .gate .identity .solar-label,.gate .identity p{display:none}
+ body:has(.accountPrefs) .workMain .workHero{min-height:140px}
+}
+.siteShortcuts .expandPage{border:1px solid #dce2d6;border-radius:8px;padding:8px 10px;font-size:14px}
+.siteShortcuts{flex-wrap:wrap}
+@media(min-width:1201px){.siteShortcuts .expandPage{display:none}}

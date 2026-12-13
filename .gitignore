@@ -1,0 +1,19 @@
+# Local runtime data and backups
+/accounts.json*
+/observations.json*
+/workspaces.json*
+*.log
+*.tmp
+*.bak
+*.dpapi
+*.pem
+*.key
+.env
+.env.*
+*.env
+node_modules/
+*.zip
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

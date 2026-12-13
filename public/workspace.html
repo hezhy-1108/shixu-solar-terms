@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>时序 · 节气实践</title><link rel="stylesheet" href="/style.css"><script src="/season.js" defer></script><link rel="stylesheet" href="/workspace.css"><link rel="stylesheet" href="/session-menu.css"><script src="/session-menu.js" defer></script><link rel="stylesheet" href="/houya.css"><script src="/houya-charms.js" defer></script><script src="/houya-path.js" defer></script><script src="/houya-sprite.js" defer></script><script src="/houya.js" defer></script><link rel="stylesheet" href="/garden.css"></head>
+<body><header><a class="brand brandHome" aria-label="返回时序主页" href="/"><b>时序</b><span>二十四节气实践图志</span></a><nav class="workNav" aria-label="实践导航"><a href="/">主页</a><a href="/practice">劳动工坊</a><a href="/portfolio">劳动成果册</a><a href="/planting">地方种植</a><a href="/garden">作物成长档案</a><a href="/classroom">劳动课堂</a><a href="/diagnose">种植问题排查</a><a href="/simulate">3D 菜园</a></nav><div data-session-menu></div></header>
+<main class="workMain">
+ <div class="workHero">
+  <div class="workHeadline">
+   <div class="workKicker"><span id="sectionLabel"></span><span class="solar-label" data-solar-label></span></div>
+   <h1 id="workTitle"></h1>
+   <p id="workIntro"></p>
+  </div>
+ </div>
+ <p id="workStatus" aria-live="polite"></p>
+<section id="garden" hidden class="workGrid">
+ <aside class="workCard workSidebar">
+  <div class="workHeading"><h2>我的作物</h2><span id="cropCount"></span></div>
+  <div id="cropList" class="buttonList"></div>
+  <details id="createCropPanel" open>
+   <summary>新建作物档案</summary>
+   <form id="newCrop"><label>作物名称<input name="name" maxlength="36" required placeholder="例如：清明种下的矮生豆"></label><label>种植地点<input name="place" maxlength="60" placeholder="例如：阳台西侧"></label><button class="action">创建档案</button></form>
+  </details>
+ </aside>
+ <section id="gardenEmpty" class="workCard workEmpty" hidden>
+  <img src="/illustrations/pot-garden.jpg" alt="窗台上的小葱、番茄和生菜">
+  <h2>从第一盆作物开始</h2>
+  <p>给植物取个好认的名字，再按日期记录发芽、开花和收获时的模样。</p>
+  <a class="workLink" href="/planting">查查适合当地的作物 →</a>
+ </section>
+<section id="cropDetail" class="workCard" hidden><div class="workHeading"><h2 id="cropName"></h2><button id="dropCrop" class="delete" type="button">删除档案</button></div><p id="cropPlace"></p>
+ <nav class="workTabs" id="cropViews" aria-label="成长档案视图">
+  <button type="button" aria-controls="newRecord" aria-pressed="true">写观察记录</button>
+  <button type="button" aria-controls="timeline" aria-pressed="false">成长时间线</button>
+ </nav>
+ <form id="newRecord"><div class="formRow"><label>观察日期<input name="date" type="date" required></label><label>生长阶段<select name="stage"><option>播种</option><option>出苗</option><option>移栽</option><option>日常观察</option><option>开花结果</option><option>收获</option><option>复查</option></select></label></div><label>记录<textarea name="content" rows="3" maxlength="400" required placeholder="记录今天做了什么、看到了什么、准备何时复查"></textarea></label><label>附一张照片（可选）<input name="photo" type="file" accept="image/*"></label><button class="action">添加成长记录</button></form><div id="timeline" hidden></div></section></section>
+<section id="classroom" hidden class="workGrid"><nav class="workTabs" id="classroomViews" aria-label="劳动课堂工作区"></nav>
+<section id="lessonStudio" class="workCard lessonStudio" hidden>
+<div class="lessonInputs"><h2>设计劳动课</h2>
+<details class="lessonPictureDock"><summary>看备课和小组活动示例</summary><div id="lessonPictures"></div></details><form id="lessonPlanForm">
+<div class="classFields">
+<label>节气<select id="lessonTerm" name="term"></select></label>
+<label>学段<select name="stage"><option value="0">小学 1–2 年级</option><option value="1">小学 3–4 年级</option><option value="2" selected>小学 5–6 年级</option><option value="3">初中 7–9 年级</option><option value="4">高中 10–12 年级</option></select></label>
+<label>课时总分钟<input type="number" name="minutes" min="20" max="180" value="40" required></label>
+<label>学生人数<input type="number" name="count" min="1" max="120" value="36" required></label>
+<label>实践场地<select name="site"><option value="garden">校园菜畦</option><option value="indoor">教室盆栽</option><option value="home">家庭实践</option><option value="virtual">3D 菜园辅助</option></select></label>
+<label>活动重点<select name="activity"><option value="">采用本节气劳动任务</option><option value="sow">播种与出苗观察</option><option value="water">根区干湿与浇水</option><option value="observe">节气物候观察</option></select></label>
+</div>
+<label>教学需求<textarea name="need" maxlength="400" rows="3" placeholder="例如：没有菜地，想做低成本的对照实验，用两张照片记录变化。"></textarea></label>
+<label class="onlineChoice"><input name="online" type="checkbox" checked> 联网查找相关公开教案参考</label>
+<p class="fine">联网查询使用节气和活动关键词。填写的教学需求由本地教案规则处理。</p>
+<button class="action">生成教案</button>
+</form>
+</div>
+<div id="lessonPlanResult" aria-live="polite">
+ <img src="/illustrations/teacher-prep.jpg" alt="教案纸、种子袋与植物切面" class="lessonPlaceholder">
+ <h3>教案预览</h3>
+ <p>选好课时、场地和活动重点，生成后可在这里修改任务草稿或下载教案。</p>
+</div>
+</section><aside id="classSidebar" class="workCard workSidebar"><div class="workHeading"><h2>我的班级</h2><span id="classCount"></span></div><div id="classList" class="buttonList"></div><form id="newClass" hidden><h3>创建班级</h3><label>班级名称<input name="name" maxlength="50" required></label><button class="action">创建并获取加入码</button></form><form id="joinClass" hidden><h3>加入班级</h3><label>加入码<input name="code" maxlength="10" required autocomplete="off"></label><button class="action">加入班级</button></form><div id="joinPicture" hidden></div></aside>
+<section id="classEmpty" class="workCard workEmpty" hidden>
+ <img src="/illustrations/school-planter.jpg" alt="学生分组在学校菜畦观察和记录">
+ <h2></h2><p></p>
+</section>
+<section id="classDetail" class="workCard" hidden>
+ <div class="workHeading">
+  <div><h2 id="roomName"></h2><p id="roomInfo"></p></div>
+  <div id="roomTools"></div>
+ </div><form id="assign"><h3>布置节气任务</h3><div id="projectSource"><a href="/practice">从劳动工坊选一份分学段任务单 →</a></div><label>节气<select name="term" id="taskTerm"></select></label><label>任务标题<input name="title" maxlength="70" required></label><label>提交要求<textarea name="instructions" rows="3" maxlength="1400" required placeholder="写清观察对象、操作步骤和提交内容"></textarea></label><div class="classFields"><label>截止时间（本机时间，可选）<input name="due" type="datetime-local"></label><label>报告提交格式<select name="format"><option value="text">在线填写</option><option value="optional">在线填写，可附文件</option><option value="required">在线填写，并上传文件</option></select></label></div><p class="fine">在线报告包括条件与操作、结果与证据、反思与下一步。附件可用 PDF、JPG 或 PNG，最多 2 MB。</p><button class="action">发布任务</button></form><h3 id="taskListHeading">班级任务</h3><div id="tasks"></div></section></section>
+<section id="diagnose" class="diagnosis" hidden>
+ <nav class="workTabs" id="diagnoseViews" aria-label="选择排查方式">
+  <button type="button" aria-pressed="true" aria-controls="photoLab">拍照排查</button>
+  <button type="button" aria-pressed="false" aria-controls="manualLab">按症状排查</button>
+ </nav>
+ <section id="photoLab" class="labGrid">
+  <section class="workCard">
+   <h2>拍一张植物近照</h2>
+   <p>把异常叶片放在画面中央，再补充盆土和叶片的状态。</p>
+   <form id="photoCheck"><label>拍照或上传照片<input type="file" name="image" accept="image/*" capture="environment" required></label><label>作物名称（可选）<input name="crop" maxlength="60" placeholder="如小白菜"></label><div class="formRow"><label>根区干湿<select name="moisture"><option value="">不确定</option><option value="dry">偏干</option><option value="wet">长期偏湿或积水</option><option value="normal">湿润且能正常排水</option></select></label><label>你观察到的症状<select name="symptom"><option value="">不确定</option><option value="yellow">发黄</option><option value="spots">斑点</option><option value="holes">孔洞</option><option value="wilt">萎蔫</option></select></label></div><label class="onlineChoice"><input name="online" type="checkbox"> 发给云端视觉 AI（需已配置模型）</label><p class="fine">默认只在当前浏览器分析像素颜色。勾选后照片会发给云端模型。</p><button class="action">分析这张照片</button></form>
+  </section>
+  <section class="workCard photoFeedback">
+   <h2>观察与建议</h2>
+   <img class="photoSample" src="/illustrations/leaf-check.jpg" alt="观察菜叶背面，寻找异常">
+   <img id="plantPreview" alt="上传的植物照片" hidden><div id="photoResult" class="diResult" aria-live="polite">选择照片后查看结果。</div><a class="labLink workLink" href="/simulate">打开 3D 菜园练习排查 →</a>
+  </section>
+ </section>
+ <section id="manualLab" class="workGrid" hidden>
+  <div class="workCard workSidebar"><h2>看到了什么？</h2><div id="symptoms" class="buttonList"></div></div>
+  <section class="workCard" id="diagnoseFlow" aria-live="polite"></section>
+ </section>
+</section>
+<section id="simulate" class="simGrid" hidden>
+ <section class="workCard">
+  <div class="workHeading"><h2 id="simStage"></h2><a href="#simTrend">查看趋势 ↓</a></div><canvas id="vegCanvas" width="830" height="510" tabindex="0" aria-label="立体菜盆，可拖动或按方向键旋转"></canvas><label class="zoomLabel">缩放<input id="simZoom" type="range" min="75" max="130" value="100"></label><div class="simModelInfo"><p class="fine" id="simPlantNote"></p><button id="simRoot" type="button" aria-pressed="false" hidden>观察土下根部</button><p class="fine">拖动或按方向键旋转。天数为模拟进度。</p></div><div id="simStats"><label data-meter="water">土壤水分 <meter min="0" max="100"></meter><output></output></label><label data-meter="health">植株状态 <meter min="0" max="100"></meter><output></output></label><label data-meter="nutrients">养分 <meter min="0" max="100"></meter><output></output></label><label data-meter="light">光照 <meter min="0" max="10"></meter><output></output></label></div></section><section class="workCard"><h2>照料作物</h2><div class="simChoices"><label>作物<select id="simCrop"></select></label><label>练习情景<select id="simScenario"><option value="normal">从播种开始</option><option value="dry">叶片萎蔫 · 根区偏干</option><option value="flood">雨后积水</option><option value="shade">阳台光照不足</option><option value="pest">叶片出现虫孔</option><option value="outdoor">开放菜园 · 随机突发事件</option><option value="root">地下幼虫咬根</option><option value="collapse">幼苗猝倒与补播</option><option value="heat">热浪与叶缘灼伤</option><option value="storm">暴雨后积水与倒伏</option></select></label></div><div id="simOps" class="buttonList"><button data-act="plant">播种</button><button data-act="water">浇水</button><button data-act="drain">清理排水</button><button data-act="light">切换光照</button><button data-act="inspect">翻叶检查</button><button data-act="feed">补充养分</button><button data-act="reset">重新开始</button><button data-act="harvest">采收</button><button data-act="next" class="action">推进一天</button></div><p id="simHint" aria-live="polite"></p><section id="simIncident" class="simIncident" hidden aria-labelledby="simIncidentTitle"><h3 id="simIncidentTitle"></h3><p id="simSignal"></p><button id="simInvestigate" type="button">检查异常部位</button><div id="simIncidentDetails" hidden><h4>看到的线索</h4><p id="simClue"></p><h4>处理办法</h4><p id="simSolution"></p><button id="simRespond" type="button" class="action"></button><p id="simFollow" aria-live="polite"></p><a id="simSource" target="_blank" rel="noopener"></a></div></section></section><section id="simTrend" class="workCard" aria-labelledby="simTrendTitle"><h2 id="simTrendTitle">生长趋势</h2><p class="fine">模拟读数随操作即时刷新。横轴为模拟天数，生长进度为从播种到可采收的百分比。显示最近 14 个有读数的模拟日。</p><canvas id="simChart" width="760" height="225" role="img" aria-label="植株健康、根系活力、生长进度、土壤水分折线图"></canvas><ul id="simReadings" aria-label="当前模拟读数和日变化"></ul><p id="simTrendHint" aria-live="polite"></p></section>
+ <section class="workCard observationLog">
+  <h2>观察记录</h2><ul id="simLog"></ul><a class="workLink" href="/diagnose">照片与症状排查 →</a>
+ </section>
+</section>
+<section id="workspaceStart" class="workCard" hidden></section>
+</main><script src="/illustrations.js"></script><script src="/workspace.js"></script><script src="/plant-lab.js"></script><script src="/crop-models.js"></script><script src="/simulator.js"></script></body></html>
+
+
+

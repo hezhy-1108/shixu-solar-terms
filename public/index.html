@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>时序 · 二十四节气实践图志</title><link rel="stylesheet" href="/style.css"><script src="/season.js"></script><link rel="stylesheet" href="/session-menu.css"><script src="/session-menu.js" defer></script><link rel="stylesheet" href="/houya.css"><script src="/houya-charms.js" defer></script><script src="/houya-path.js" defer></script><script src="/houya-sprite.js" defer></script><script src="/houya.js" defer></script><link rel="stylesheet" href="/reading.css"><link rel="stylesheet" href="/course-layout.css"></head>
+<body><header><a class="brand brandHome" aria-label="返回时序主页" href="/"><b>时序</b><span>二十四节气实践图志</span></a><nav id="topics" aria-label="学习板块"></nav><div data-session-menu></div><button id="fullscreen" aria-label="切换全屏">⛶ 全屏</button></header>
+<main><nav class="practiceLinks practiceDock" aria-label="种植与课堂工具"><a href="/practice">劳动工坊</a><a href="/portfolio">劳动成果册</a><a href="/garden">作物成长档案</a><a href="/classroom">劳动课堂</a><a href="/diagnose">种植问题排查</a><a href="/simulate">3D 菜园</a></nav>
+<section id="course">
+ <section id="learningPage" class="learningPage" hidden></section>
+ <section class="seasonDesk" aria-label="节气导览">
+  <div class="hero">
+   <img id="scene" alt=""><div class="shade"></div>
+   <div class="intro"><small id="plate"></small><h1></h1><p id="sub"></p></div>
+  </div>
+  <div class="calendar">
+   <div class="calendarTitle"><h2>节气历</h2><span class="solar-label" data-solar-label></span></div>
+   <div id="seasons" aria-label="选择季节"></div>
+   <div id="terms" aria-label="选择节气"></div>
+   <div class="turn"><button id="prev"></button><button id="next"></button></div>
+  </div>
+ </section>
+ <nav id="chapterNav" aria-label="本课章节"></nav>
+ <div class="spread">
+  <article>
+   <small id="category"></small><h2 id="title"></h2><p id="lead"></p>
+   <section id="topicPath"></section>
+   <div id="storyExtras" hidden></div>
+   <ol id="steps"></ol>
+   <div id="practice"></div>
+   <p id="context" class="fine"></p><a id="source" class="fine" target="_blank" rel="noopener"></a>
+  </article>
+  <aside>
+   <div class="mediaTitle"><h2>节气影像</h2><a id="tv" target="_blank" rel="noopener">央视原节目 ↗</a></div>
+   <div id="player"></div>
+   <div class="filmButtons"><button id="local" type="button">播放短片</button><div id="filmChapters" aria-label="跳转短片章节"></div></div>
+   <p id="mediaHint" class="fine"></p><div id="filmShelf"><label>选集 <select aria-label="选择节气动画"></select></label><a download>下载配音动画 ↓</a></div>
+   <div id="plantLink" class="plantLink"><a id="taskJump" href="/learn/farm/0/task">开始劳动实践 →</a><a id="plantJump" href="/planting">查本地种植方案</a></div>
+   <button class="action" id="write">＋ 写实践手记</button>
+  </aside>
+ </div>
+</section>
+<section id="planting" hidden>
+<div class="solarPanel"><small class="solar-label" data-solar-label></small><h1>地方种植</h1><p>查田块附近的气候和天气，制定播种、养护或排查方案。</p></div>
+<div class="field-layout">
+ <section class="field-panel" aria-labelledby="fieldLocation"><div class="locationHeading"><h2 id="fieldLocation">种植地点</h2>
+ <button class="action" id="locate" type="button">定位当前位置</button></div>
+ <p class="fine" id="geoMsg" aria-live="polite">请到田块附近定位，或手动选省份。授权后，系统会用附近的近似坐标查询 NASA POWER 与 Open-Meteo，位置不会写入账户记录。</p>
+ <div class="field-fields"><label>所在地区<select id="province" required form="fieldForm"></select></label><label>区域参考<select id="zone"></select></label></div>
+ <div id="fieldPicture"></div>
+ </section>
+ <form class="field-panel" id="fieldForm" aria-labelledby="fieldNeed"><h2 id="fieldNeed">作物与需求</h2>
+ <div class="field-fields">
+ <label>想种什么<input id="cropQuery" list="cropNames" maxlength="30" placeholder="例如：西红柿"><datalist id="cropNames"></datalist></label>
+ <label>查看节气<select id="cropTerm"></select></label>
+ </div>
+ <div id="plantStarters" aria-label="种植问题示例"></div><label>描述问题或需求<textarea id="fieldQuestion" maxlength="400" rows="3" placeholder="例如：黄瓜刚开花，雨后田里积水，预算 100 元，接下来怎么处理？"></textarea></label>
+ <details class="field-options"><summary>补充场地、种植面积和生长阶段</summary><div class="field-fields">
+ <label>栽培场地<select id="fieldSite"><option value="field">露地</option><option value="pot">阳台或盆栽</option><option value="shelter">温室或大棚</option></select></label>
+ <label>排水情况<select id="fieldDrainage"><option value="">暂不清楚</option><option value="normal">排水正常</option><option value="wet">容易积水</option><option value="dry">土壤干得快或缺水</option></select></label>
+ <label>日照<select id="fieldLight"><option value="">暂不清楚</option><option value="sun">多数时间向阳</option><option value="low">日照较少</option></select></label>
+ <label>生长阶段<select id="fieldStage"><option value="">暂不清楚</option><option value="seed">准备播种或出苗</option><option value="seedling">幼苗或刚移栽</option><option value="growing">长叶或伸蔓</option><option value="fruit">开花或结果</option></select></label>
+ <label>净种植面积（平方米）<input id="fieldArea" type="number" min="0.1" max="100000" step="0.1" placeholder="例如：6"></label>
+ <label>投入方式<select id="budget"><option value="">按地区参考</option><option value="basic">节约试种</option><option value="medium">分批对照</option><option value="plus">小型示范</option></select></label>
+ </div></details>
+ <button class="action" id="cropSearch" type="submit">生成种植方案</button>
+ </form>
+</div>
+<div class="field-panel field-result" id="planResult" aria-live="polite">定位田块附近或选择所在地区，开始生成种植方案。</div>
+<details class="field-method"><summary>气候与方案依据</summary>
+<p>多年气候来自 NASA POWER 的区域格点，反映附近大范围的气候条件。预报用于决定最近几天的田间操作。地势、坡向、棚内条件和排水情况请现场核对；选种与播期结合当地农技指导和品种说明。</p>
+<p>投入档位可自选。地区参考取自项目已有的 2024 年居民人均可支配收入数据。</p>
+<a target="_blank" rel="noopener" href="https://power.larc.nasa.gov/docs/services/api/temporal/climatology/">NASA POWER 多年气候</a>　<a target="_blank" rel="noopener" href="https://open-meteo.com/en/docs">Open-Meteo 预报</a>　<a target="_blank" rel="noopener" href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-the-vegetable-garden">蔬菜播栽参考</a></details>
+</section>
+<section id="journal" hidden>
+ <div class="solarPanel">
+  <small class="solar-label" data-solar-label></small><h1>实践手记</h1>
+  <div class="journalActions"><a href="#composeNote">写手记</a><a href="#noteBook">看记录</a><a href="/portfolio">劳动成果册 ↗</a></div>
+ </div>
+ <div class="journalGrid">
+  <section id="composeNote">
+   <h2>写一则手记</h2>
+   <form>
+    <div class="noteFields">
+     <label>所属板块<select id="noteTopic"></select></label>
+     <label>所属节气<select id="noteTerm"></select></label>
+    </div>
+    <label for="noteText">实践内容 <span id="noteLength">0 / 180</span></label>
+    <textarea id="noteText" required maxlength="180" rows="6" placeholder="写下观察地点、做法和发现…"></textarea>
+    <div class="noteActions"><button id="fillNote" type="button" hidden>填入记录模板</button><button class="action" type="submit">保存手记</button></div>
+   </form>
+   <details class="noteExamples"><summary>看看如何观察和记录</summary><div id="journalPicture"></div></details>
+  </section>
+  <section id="noteBook">
+   <div class="bookHeading"><h2>手记簿</h2><p id="count" class="fine" aria-live="polite"></p></div>
+   <div class="filters"><label>板块<select id="filterTopic"></select></label><label>节气<select id="filterTerm"></select></label><button type="button" id="allNotes">重置筛选</button></div>
+   <ul id="entries"></ul>
+  </section>
+ </div>
+</section>
+<section id="askPage" hidden>
+ <div class="askLayout">
+  <section class="askIntro">
+   <h1>AI 问答 · 问候芽</h1>
+   <span class="solar-label" data-solar-label></span>
+   <figure class="spriteStage">
+    <div class="spriteHalo" aria-hidden="true"></div>
+    <img class="sprite" src="/houya.png" alt="候芽，披着茶叶斗篷的节气精灵">
+    <figcaption id="spriteStatus" aria-live="polite">候芽在这里</figcaption>
+   </figure>
+   <details class="askExamples"><summary>更多提问示例</summary>
+    <div id="examples"><button>冬至有什么故事？</button><button>河南清明怎么种西红柿？</button><button>大暑户外活动怎样安排？</button></div>
+    <div id="askPicture"></div>
+   </details>
+  </section>
+  <section class="chatArea">
+   <div class="chatHeading"><h2>与候芽对话</h2><button id="clearChat" type="button" disabled>清空对话</button></div>
+   <div class="chatSettings">
+    <label>当前节气<select id="askTerm"></select></label>
+    <label class="answerMode">回答来源<select id="askMode"><option value="qwen">通义千问 · Qwen-Plus</option><option value="web">联网搜索</option><option value="site">站内课程与种植方案</option></select></label>
+   </div>
+   <p class="fine" id="modeHint">联网时，你输入的问题会发给外部搜索服务。</p>
+   <aside id="askScope" hidden><strong>传统文化故事问答</strong><a href="/?topic=story">返回传统故事 →</a></aside>
+   <div id="transcript" aria-live="polite" aria-relevant="additions">
+    <div class="chatWelcome"><strong>今天想了解什么？</strong>
+     <div id="askStarters" aria-label="可以从这些问题开始"></div>
+    </div>
+   </div>
+   <form id="askForm">
+    <label for="askInput">你的问题</label>
+    <textarea id="askInput" required maxlength="200" rows="2" placeholder="问问候芽，或继续追问…" aria-describedby="modeHint"></textarea>
+    <button class="action" type="submit">发送 ↑</button>
+   </form>
+  </section>
+ </div>
+</section>
+<p role="status" aria-live="polite"></p></main><script src="/calendar.js"></script><script src="/illustrations.js"></script><script src="/learn.js"></script><script src="/app.js"></script><script src="/guide.js"></script></body></html>
+
+
+
+
+
+
+
+
+
+
+

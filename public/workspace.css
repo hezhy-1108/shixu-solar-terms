@@ -1,0 +1,275 @@
+/* 课堂和种植工具共用的页面骨架 */
+body[data-workspace] {
+ --work-green:#184d3b;
+ --work-ink:#173b30;
+ --work-muted:#5b6d63;
+ --work-warm:#a55532;
+ --work-line:#dce2d7;
+ --work-sheet:#fffefa;
+ --work-wash:#eff4eb;
+ --work-art:var(--solar-image);
+ background:#f8f7ef;
+ color:var(--work-ink);
+ accent-color:var(--work-green);
+}
+body[data-workspace=classroom] {--work-art:url("/illustrations/school-planter.jpg")}
+body[data-workspace=garden] {--work-art:url("/illustrations/pot-garden.jpg")}
+body[data-workspace=diagnose] {--work-art:url("/illustrations/leaf-check.jpg")}
+body[data-workspace] .solarAmbient::before {opacity:.08}
+.workMain {
+ width:min(92%,1300px);
+ margin:0 auto;
+ padding:24px 0 94px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+.workMain [hidden] {display:none!important}
+.workMain .workHero {
+ display:flex;
+ align-items:center;
+ margin:0 0 20px;
+ min-height:160px;
+ padding:24px clamp(20px,3vw,42px);
+ border:none;
+ border-radius:20px;
+ color:var(--work-ink);
+ background:linear-gradient(90deg,#f1f1e3 0%,var(--solar-tint) 46%,transparent 80%),var(--work-art) right 48%/57% auto no-repeat,var(--solar-tint);
+}
+.workHero::after {content:none}
+.workHeadline {width:min(62%,660px)}
+.workKicker {display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--work-warm);font-weight:650;letter-spacing:.1em}
+.workKicker [data-solar-label] {margin:0;color:var(--solar-ink);line-height:1.1;padding-left:12px;border-left:1px solid var(--solar-ink)}
+.workHero h1 {margin:7px 0 6px;font:700 clamp(32px,3.5vw,48px)/1.2 var(--serif);letter-spacing:.045em}
+.workHero p {font-size:15px;margin:0}
+.workGrid,.labGrid,.simGrid {display:grid;align-items:start;gap:22px;grid-template-columns:minmax(254px,.42fr) minmax(0,1fr)}
+.workMain .workCard {
+ min-width:0;
+ background:var(--work-sheet);
+ padding:clamp(20px,2.2vw,32px);
+ border:1px solid var(--work-line);
+ border-radius:18px;
+ box-shadow:0 4px 15px #34442d05;
+}
+.workCard h2 {margin:0 0 14px;font:700 clamp(23px,2.1vw,30px)/1.4 var(--serif)}
+.workCard h3 {margin:12px 0 8px;font:700 21px/1.45 var(--serif)}
+.workCard p {margin:6px 0 16px}
+.workCard .fine {margin:0;color:var(--work-muted);font-size:14px;line-height:1.65}
+.workCard a {color:var(--work-green);text-underline-offset:4px}
+.workCard a:hover {color:var(--work-warm)}
+.workMain button,.workMain .workLink {
+ padding:9px 15px;
+ min-height:42px;
+ max-width:100%;
+ border:1px solid #bdcdbf;
+ border-radius:10px;
+ background:#fffefa;
+ color:var(--work-green);
+ text-align:center;
+ text-decoration:none;
+ font-size:15px;
+ font-weight:600;
+ line-height:1.45;
+ cursor:pointer;
+ transition:background .16s,border-color .16s,box-shadow .16s;
+}
+.workMain .workLink {display:inline-flex;align-items:center}
+.workMain :is(button:enabled,.workLink):hover {background:var(--work-wash);border-color:var(--work-green)}
+.workMain :is(button:enabled,.workLink):active {background:#e2eddb}
+.workMain .action,.workMain .buttonList button[aria-pressed=true] {
+ background:var(--work-green);
+ border-color:var(--work-green);
+ color:#fffefa;
+ font-weight:650;
+}
+.workMain .action:enabled:hover,.workMain a.action:hover,.workMain .buttonList button[aria-pressed=true]:hover {
+ color:white;
+ background:#23614a;
+ border-color:#23614a;
+ box-shadow:0 4px 12px #1a473319;
+}
+.workMain button:disabled {opacity:.48;cursor:default}
+.workMain .delete {color:#994e35;background:transparent;border:1px solid transparent;font-size:14px;padding:5px 8px;min-height:36px}
+.workMain .delete:enabled:hover {background:#fff1e6;border-color:#efdbcc}
+.workHeading,.formRow,.reportTools,#roomTools,#projectSource,.answerChoices {
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px 14px;
+ align-items:center;
+}
+.workHeading {justify-content:space-between}
+.workHeading h2,.workHeading h3 {margin:0}
+.workHeading>div,.workHeading>* {min-width:0}
+.workHeading>span {color:var(--work-muted);font-size:14px}
+.workCard form {display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:15px;margin:0}
+.workCard form h3,.workCard form p {margin:0}
+.workCard form label {display:grid;font-size:14px;color:var(--work-ink);gap:6px;min-width:0;font-weight:600}
+.workCard form .onlineChoice {display:flex;align-items:center;cursor:pointer;gap:10px}
+.workCard input:not([type=range],[type=checkbox]),.workCard textarea,.workCard select {
+ font:400 15px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+ min-width:0;
+ max-width:100%;
+ width:100%;
+ border:1px solid #cbd4ca;
+ border-radius:10px;
+ padding:10px 12px;
+ color:#213831;
+ background:#fff;
+}
+.workCard input[type=checkbox] {width:17px;height:17px;margin:0;flex-shrink:0}
+.workCard input[type=file] {overflow:hidden;text-overflow:ellipsis}
+.workCard input[type=file]::file-selector-button {
+ background:var(--work-wash);
+ color:var(--work-green);
+ margin:0 12px 0 0;
+ font:inherit;
+ border:0;
+ cursor:pointer;
+ border-radius:6px;
+ padding:5px 12px;
+}
+.workCard textarea {resize:vertical;min-height:98px}
+.workCard form button {justify-self:start}
+.formRow>label {flex:1 1 176px}
+.workTabs {display:flex;flex-wrap:wrap;gap:6px 24px;border-bottom:1px solid #cdd7ca;grid-column:1/-1}
+.workTabs button {border:0;border-bottom:3px solid transparent;padding:8px 4px 12px;font-size:16px;border-radius:0;background:none;color:#5a6d62}
+.workTabs button[aria-pressed=true],.workTabs button:enabled:hover {border-color:var(--work-green);color:var(--work-green);background:transparent}
+.workTabs button[aria-pressed=true] {font-weight:700}
+#workStatus:empty {display:none}
+#workStatus:not(:empty) {
+ position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;
+ background:#1a493b;color:white;border:1px solid #fff3;padding:12px 20px;margin:0;
+ border-radius:12px;box-shadow:0 6px 20px #14352428;width:max-content;max-width:80%;
+}
+.workMain .workSidebar {padding:clamp(18px,2vw,25px)}
+.workSidebar h2 {font-size:23px}
+.workSidebar .buttonList {display:grid;gap:7px;margin:15px 0 0}
+.workSidebar .buttonList:empty {margin:0}
+.workSidebar .buttonList button {
+ display:flex;gap:8px;align-items:center;justify-content:space-between;
+ padding:11px 14px;min-width:0;width:100%;text-align:left;
+ border:1px solid var(--work-line);color:var(--work-ink);background:#fafbf6;
+}
+.workSidebar .buttonList span {font-weight:400;opacity:.9;font-size:13px;flex-shrink:0}
+.workSidebar form,#createCropPanel {margin-top:20px;border-top:1px solid var(--work-line);padding-top:18px}
+.workSidebar .action {width:100%}
+.workSidebar #newCrop {margin-top:12px;padding-top:0;border:0}
+#newClass h3,#joinClass h3,#assign h3 {margin:0}
+#joinPicture {margin-top:20px}
+.workSidebar summary,.lessonPictureDock summary,.taskBrief summary {font-weight:600;cursor:pointer;color:var(--work-green);font-size:15px}
+.workEmpty {text-align:center}
+.workEmpty img,.lessonPlaceholder,.photoSample {display:block;width:100%;height:clamp(130px,17vw,215px);object-fit:cover;border-radius:12px;margin:0 auto 22px}
+.workEmpty img {max-width:540px}
+.workEmpty h2 {margin:0 0 5px}
+.workEmpty p {max-width:34em;margin-inline:auto;color:var(--work-muted)}
+#cropPlace,#roomInfo {color:var(--work-muted);margin:5px 0;font-size:15px}
+#cropViews {margin:16px 0 20px}
+#timeline .record {position:relative;margin-left:5px;border-left:1px solid #bfcebc;padding:0 0 22px 24px}
+#timeline .record::before {content:"";position:absolute;width:11px;height:11px;left:-6px;top:8px;background:var(--work-green);border-radius:50%;box-shadow:0 0 0 4px var(--work-wash)}
+#timeline .record p {margin:4px 0 8px;white-space:pre-wrap}
+.record img {display:block;width:min(100%,420px);max-height:270px;object-fit:contain;object-position:left;margin:8px 0;border-radius:9px}
+#classEmpty {margin:0}
+#classDetail>.workHeading {padding-bottom:16px;border-bottom:1px solid var(--work-line)}
+#classDetail #assign {padding:18px 0;border-bottom:1px solid var(--work-line)}
+#projectSource {padding:12px 16px;background:var(--work-wash);border-radius:10px;font-size:15px}
+#taskListHeading {margin:22px 0 10px}
+#tasks {display:grid;gap:16px}
+#tasks>p {color:var(--work-muted)}
+.classTask {border:1px solid var(--work-line);border-radius:14px;background:#fcfcf8;padding:18px;min-width:0;scroll-margin-top:90px}
+.classTask h3 {font-size:21px}
+.classTask .fine {margin:7px 0 12px}
+.classTask a {display:inline-block;margin:3px 18px 10px 0}
+.taskState,.checkStep {font-size:14px;letter-spacing:.03em;color:var(--work-warm);font-weight:650}
+.taskBrief {margin:12px 0}
+.reportText,.submission p,.lessonDraft p {white-space:pre-wrap}
+.reportTools {justify-content:space-between}
+.reportTools label {display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+.reportTools select {width:auto}
+.submission {border:1px solid var(--work-line);border-radius:12px;padding:15px;margin-top:14px;background:var(--work-wash)}
+.submission summary {color:var(--work-green);font-weight:700;cursor:pointer}
+.workCard :is(.reviewForm,.reportForm) {margin-top:15px;border-top:1px solid var(--work-line);padding-top:16px}
+.classFields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,173px),1fr));gap:14px}
+.lessonStudio {display:grid;grid-column:1/-1;grid-template-columns:minmax(0,.94fr) minmax(0,1fr);gap:clamp(24px,3vw,44px)}
+.lessonPictureDock {margin-bottom:18px}
+.lessonInputs .classFields {grid-template-columns:repeat(2,minmax(0,1fr))}
+#lessonPlanResult {border-left:1px solid var(--work-line);padding-left:clamp(24px,3vw,44px);min-width:0}
+#lessonPlanResult .lessonPlaceholder {height:clamp(170px,21vw,280px)}
+#lessonPlanResult button {margin:4px 10px 4px 0}
+.lessonDraft h4 {color:var(--work-green);margin:16px 0 8px}
+#diagnoseViews {margin-bottom:22px}
+.labGrid {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#photoLab,#manualLab {scroll-margin-top:90px}
+.photoFeedback img {height:clamp(170px,21vw,260px);margin-bottom:15px}
+#plantPreview {display:block;width:100%;object-fit:contain;background:var(--work-wash);border-radius:12px}
+.photoFeedback:has(#plantPreview:not([hidden])) .photoSample {display:none}
+#photoCheck input[type=file] {background:#f2f6ec;border:1px dashed #92ab91;padding:15px}
+#photoCheck input[type=file]::file-selector-button {background:var(--work-green);color:white;padding:8px 12px}
+.workCard .diResult {padding:15px 18px;background:var(--work-wash);border-radius:12px;line-height:1.8}
+.diResult h3 {margin-top:0}
+.diResult a {display:block}
+.diResult ol {padding-left:20px}
+.diResult:empty {display:none}
+.visionAnswer {white-space:pre-line}
+.labLink,.answerChoices,#diagnoseFlow .diResult+button {margin-top:18px}
+#diagnoseFlow h3 {font-size:23px}
+#workspaceStart {margin-top:24px}
+#workspaceStart:has(.artPair) {align-items:center}
+#workspaceStart strong {font:700 23px/1.4 var(--serif)}
+#workspaceStart p {margin:8px 0 0;color:var(--work-muted)}
+#garden,#classroom,#cropDetail,#classDetail {scroll-margin-top:88px}
+@media(max-width:980px){
+ .workGrid {grid-template-columns:minmax(228px,.52fr) minmax(0,1fr);gap:16px}
+ .workMain .workHero {background-size:100% 100%,auto 100%}
+ .workHeadline {width:65%}
+ .lessonStudio {gap:20px}
+ #lessonPlanResult {padding-left:20px}
+ .workTabs {gap:6px 16px}
+}
+@media(max-width:760px){
+ .workMain {padding-top:14px}
+ .workMain .workHero {min-height:116px;padding:18px 20px;background:linear-gradient(90deg,var(--solar-tint) 0 40%,transparent 88%),var(--work-art) right 50%/62% auto no-repeat,var(--solar-tint);margin-bottom:14px}
+ .workHeadline {width:82%}
+ .workHero p {display:none}
+ .workHero h1 {margin:8px 0 0;font-size:29px}
+ .workKicker {letter-spacing:.02em;gap:7px;font-size:12px}
+ .workKicker [data-solar-label] {padding-left:7px;font-size:12px}
+ .workGrid,.labGrid,.lessonStudio {display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+ .workMain .workCard {padding:17px}
+ .workTabs {gap:6px 14px}
+ .workTabs button {font-size:14px;padding:7px 0 10px}
+ .workSidebar .buttonList {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+ .workSidebar .buttonList button {width:auto;min-height:40px;padding:8px 10px}
+ .workSidebar .buttonList span {font-size:12px}
+ .workSidebar form,#createCropPanel {margin-top:12px;padding-top:12px}
+ #joinPicture {display:none}
+ .workSidebar :is(#joinClass,#newClass) {grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+ .workSidebar :is(#joinClass,#newClass) h3 {display:none}
+ .workSidebar :is(#joinClass,#newClass) button {padding:9px;font-size:14px}
+ #classroomViews {justify-content:space-between;gap:5px}
+ #classroomViews button {flex:1 1 auto;min-width:0}
+ #classroomViews button:only-child {flex:0 1 auto}
+ #lessonPlanResult {border-left:none;padding:18px 0 0;border-top:1px solid var(--work-line)}
+ #diagnoseViews {margin-bottom:14px}
+ #symptoms button {font-size:14px}
+ #cropName,#roomName {font-size:23px}
+ .classTask {padding:14px}
+ .workCard .classFields {gap:10px}
+ .workCard input:not([type=range],[type=checkbox]),.workCard textarea,.workCard select {font-size:16px}
+ .workMain .action {min-height:44px}
+ .workCard form>.action {width:100%}
+ .workMain .workEmpty img {height:142px}
+ #workStatus:not(:empty) {left:4vw;transform:none;max-width:calc(100% - 104px);font-size:14px}
+}
+@media(max-width:460px){
+ .workMain .workHero {padding:16px;background-size:100% 100%,auto 100%;min-height:108px}
+ .workMain .workHero .workKicker #sectionLabel {display:none}
+ .workMain .workHero .workKicker span[data-solar-label] {padding:0;border:0}
+ .lessonInputs .classFields {grid-template-columns:minmax(0,1fr)}
+ .workSidebar :is(#joinClass,#newClass) {grid-template-columns:minmax(0,1fr)}
+ .workSidebar :is(#joinClass,#newClass) button {width:100%}
+ .workCard .classFields {grid-template-columns:minmax(0,1fr)}
+ .workCard .formRow {gap:12px}
+ .workCard .reportTools label {width:100%}
+ .workCard .reportTools select {flex:1}
+ .workCard .reportTools button {width:100%}
+ .workCard .answerChoices {gap:7px}
+}

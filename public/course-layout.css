@@ -1,0 +1,453 @@
+/* 学习区与种植工具共用的纸张、文字与操作层级 */
+:is(#course,#planting,#journal,#askPage) {
+ --course-green:#184d3b;
+ --course-warm:#a55532;
+ --course-surface:#fffef9;
+ --course-line:#dbe1d5;
+ --course-muted:#53675e;
+ --course-soft:#f0f4ea;
+ --course-radius:18px;
+ --course-pad:clamp(18px,2.2vw,32px);
+ color:#203c32;
+}
+:root :is(#course,#journal,#planting,#askPage) {
+ width:min(92%,1312px);
+ margin-inline:auto;
+ padding:24px 0 88px;
+}
+:where(#course,#planting,#journal,#askPage) :is(button,a,select,summary) {touch-action:manipulation}
+:is(#course,#planting,#journal,#askPage) :is(button,a,summary):focus-visible {
+ outline:3px solid #ba662a;
+ outline-offset:3px;
+}
+:is(#course,#planting,#journal,#askPage) .fine {color:var(--course-muted);line-height:1.65}
+:is(#course,#planting,#journal,#askPage) button:disabled {cursor:default;opacity:.6}
+:is(#course,#planting,#journal,#askPage) :is(input:not([type=checkbox]),select,textarea) {
+ min-width:0;
+ max-width:100%;
+ padding:9px 12px;
+ color:#183b31;
+ font:400 15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;
+ background:#fff;
+ border:1px solid #bdcabb;
+ border-radius:10px;
+}
+:is(#course,#planting,#journal,#askPage) :is(select,input:not([type=checkbox])) {min-height:44px}
+:is(#course,#planting,#journal,#askPage) textarea {resize:vertical}
+:is(#course,#planting,#journal,#askPage) input[type=checkbox] {width:18px;height:18px;vertical-align:middle}
+:is(#course,#planting,#journal,#askPage) :is(.action,#taskJump) {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:10px 20px;
+ min-height:44px;
+ font-size:15px;
+ font-weight:650;
+ line-height:1.45;
+ color:#fff;
+ border-radius:10px;
+ border:1px solid var(--course-green);
+ background:var(--course-green);
+ box-shadow:none;
+}
+:is(#course,#planting,#journal,#askPage) :is(.action:enabled,#taskJump):hover {background:#27664d;box-shadow:none}
+:is(#course,#planting,#journal,#askPage) .practiceLinks:not(.practiceDock){gap:9px}
+:is(#course,#planting,#journal,#askPage) .practiceLinks:not(.practiceDock) a {
+ color:var(--course-green);
+ font-weight:550;
+ padding:8px 12px;
+ min-height:41px;
+ border:1px solid #cad8c7;
+ border-radius:10px;
+ background:#fffef9;
+}
+#course #topicPath .practiceLinks a:first-child,
+#course .readerActivity .practiceLinks a:first-child,
+#planting #planResult .practiceLinks a:first-child {
+ background:var(--course-green);
+ border-color:var(--course-green);
+ color:white;
+}
+:is(#course,#planting,#journal,#askPage) .practiceLinks:not(.practiceDock) a:hover {border-color:var(--course-green);background:#f0f5ef}
+#course .editorialFigure,#planting .editorialFigure,#journal .editorialFigure {background:var(--course-surface);border:1px solid var(--course-line);border-radius:12px}
+#course .editorialFigure small,#planting .editorialFigure small,#journal .editorialFigure small {letter-spacing:normal}
+#course .editorialFigure a,#planting .editorialFigure a,#journal .editorialFigure a {color:var(--course-green)}
+
+/* 节气历与主题内容 */
+.seasonDesk {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(364px,1fr);gap:20px}
+#course .seasonDesk .hero {
+ min-height:268px;
+ height:auto;
+ border-radius:var(--course-radius);
+ overflow:hidden;
+ isolation:isolate;
+ background:var(--solar-dark);
+}
+#course :is(.hero,.learningHero)::after {content:none}
+#course .hero .shade {background:linear-gradient(90deg,var(--solar-dark),color-mix(in srgb,var(--solar-dark) 65%,transparent) 37%,transparent 92%)}
+#course .hero .intro {position:relative;inset:auto;transform:none;padding:clamp(24px,3vw,46px);border:0;display:grid;align-content:center;height:100%;gap:8px}
+#course .hero .intro small {padding:0;border:0;background:none;color:#fae4b4;letter-spacing:.12em;line-height:1.6}
+#course .hero h1 {font-size:clamp(64px,6.5vw,98px);margin:0;line-height:1.15;letter-spacing:.11em}
+#course .hero p {margin:0;font-size:clamp(18px,1.7vw,23px);letter-spacing:.09em;line-height:1.55}
+#course .calendar {
+ margin:0;
+ border:1px solid var(--course-line);
+ border-radius:var(--course-radius);
+ box-shadow:none;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ align-items:stretch;
+ gap:14px;
+ padding:20px clamp(18px,2vw,28px) 14px;
+ background:var(--course-surface);
+}
+.calendarTitle,.mediaTitle,.bookHeading,.locationHeading,.journalActions,.noteActions {
+ display:flex;
+ gap:10px;
+ justify-content:space-between;
+ align-items:center;
+}
+#course .calendarTitle h2,#course .mediaTitle h2 {font-size:24px;margin:0}
+#course .calendarTitle span {font-size:13px;color:var(--solar-ink)}
+#course #seasons,#course #terms {margin:0;padding:0;border:0;display:grid;gap:6px}
+#course #seasons {grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--course-line)}
+#course #seasons button {
+ padding:4px 0 9px;
+ border:0;
+ border-bottom:3px solid transparent;
+ border-radius:0;
+ box-shadow:none;
+ background:none;
+ color:var(--course-muted);
+}
+#course #seasons button.active {color:var(--solar-ink);border-color:currentColor;font-weight:700}
+#course #terms {grid-template-columns:repeat(3,1fr);gap:8px}
+#course #terms button {border-radius:9px;min-height:41px;padding:5px;background:var(--course-soft)}
+#course #terms .active {background:var(--solar-ink);color:white;font-weight:650}
+#course #terms button:not(.active):hover {color:var(--solar-ink);border-color:currentColor}
+#course .calendar .turn {position:static;display:flex;justify-content:space-between}
+#course .calendar .turn button {width:auto;height:auto;min-height:36px;padding:4px 8px;color:var(--course-green);font-size:15px;border-radius:8px;background:none;border:0}
+#course .calendar .turn button:hover {background:var(--course-soft)}
+#course :is(#chapterNav,.learningNav) {
+ display:flex;
+ align-items:center;
+ gap:4px 10px;
+ padding:10px 0;
+ margin:10px 0 18px;
+ border-bottom:1px solid #cbd4c5;
+}
+#course :is(#chapterNav,.learningNav) a {
+ padding:9px 12px;
+ color:var(--course-green);
+ background:none;
+ border:1px solid transparent;
+ border-radius:9px;
+ font-size:15px;
+ font-weight:550;
+}
+#course :is(#chapterNav,.learningNav) a:first-child {padding-left:6px}
+#course :is(#chapterNav,.learningNav) a[href$="/film"] {margin-left:auto;color:var(--course-warm)}
+#course :is(#chapterNav,.learningNav) a:hover {background:var(--course-soft);border-color:var(--course-line)}
+#course .learningNav a[aria-current=page] {background:var(--course-green);color:white;border-color:var(--course-green);padding-inline:14px}
+#course[data-topic] .spread {grid-template-columns:minmax(0,1.65fr) minmax(350px,1fr);gap:20px;padding:0;align-items:start}
+#course[data-topic] .spread>:is(article,aside) {
+ display:block;
+ padding:var(--course-pad);
+ margin:0;
+ border:1px solid var(--course-line);
+ background:var(--course-surface);
+ box-shadow:none;
+ border-radius:var(--course-radius);
+}
+#course[data-topic] .spread>aside {position:sticky;top:18px}
+#course #category {color:var(--course-warm);font-weight:600;letter-spacing:.15em}
+#course #title {font-size:clamp(25px,2.5vw,36px);margin:6px 0 10px}
+#course #lead {font-size:17px;line-height:1.85;margin:0 0 18px}
+#course #topicPath {background:none;padding:0;gap:18px;border:0}
+#course #topicPath>div:first-child {padding:16px 20px;background:var(--solar-tint);border-radius:14px}
+#course #topicPath h3 {font:700 21px/1.55 var(--serif)}
+#course #steps {margin:18px 0}
+#course #steps li {line-height:1.9;gap:12px}
+#course[data-topic] #practice {transform:none;border:0;box-shadow:none;background:var(--course-soft);border-radius:12px;padding:17px 20px}
+#course #practice .practiceLinks {margin-bottom:8px}
+#course #practice label {display:inline-flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer}
+#course #storyExtras {display:block}
+#storyExtras .cultureCards {grid-column:1/-1}
+#course #storyExtras .cultureCardGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#storyExtras .cultureCard h3 {font-size:21px;margin-top:2px}
+#storyExtras .cultureLibraryLink {margin-bottom:14px}
+#course .mediaTitle a {font-size:14px;color:var(--course-green);text-underline-offset:4px}
+#course .spread #player {margin:16px 0 10px}
+#course .filmButtons,#course #filmChapters {display:flex;gap:4px;flex-wrap:wrap;margin:0}
+#course #filmChapters {flex:1 1 210px}
+#course .filmButtons button,#course #filmChapters button {
+ min-height:38px;
+ padding:5px;
+ border:1px solid var(--course-line);
+ border-radius:8px;
+ color:var(--course-green);
+ background:transparent;
+ font-size:13px;
+ font-weight:500;
+ justify-content:center;
+}
+#course #filmChapters button {flex:1 1 auto}
+#course #filmChapters button[aria-current],#course #filmChapters button:hover {background:var(--solar-tint);border-color:var(--solar-edge)}
+#course #local {background:var(--course-green);border-color:var(--course-green);color:white;padding-inline:9px}
+#course #plantLink {display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:20px 0 10px;padding:18px 0 0;border:0;border-top:1px solid var(--course-line);background:none;border-radius:0}
+#course #plantLink a,#course #write {font-size:14px;padding:10px 8px;text-align:center;width:100%;min-height:44px}
+#course #plantJump,#course #plantLink:not([hidden])+#write {color:var(--course-green);background:#fffef9;border:1px solid #c9d5c7}
+
+/* 分章、典故与阅读 */
+#course .learningPage {max-width:none;padding:0;margin:0}
+#course .learningHero {margin:0;min-height:185px;border:0;border-radius:var(--course-radius);padding:clamp(22px,3.2vw,44px)}
+#course .learningHero h1 {font-size:clamp(32px,3.7vw,54px);line-height:1.28}
+#course .learningHero .solar-label {color:#f4e5c9}
+#course .learningBody {background:var(--course-surface);box-shadow:none;border-color:var(--course-line);border-radius:var(--course-radius)}
+#course .learningBody:not(.cultureBody) {max-width:1050px;margin:0 auto}
+#course .learningBody:not(.cultureBody)>section {max-width:none;padding-block:23px}
+#course .learningBody:not(.cultureBody)>section h2 {font:700 25px/1.5 var(--serif)}
+#course .learningBody:not(.cultureBody)>section p {font-size:17px}
+#course .learningBody>a {color:var(--course-green);text-underline-offset:4px}
+#course .learningPager {max-width:none;padding-top:16px;margin-top:8px}
+#course .learningPager a {border-radius:10px;min-height:44px;align-items:center}
+#course .learningPager a:last-child {background:var(--course-green);border-color:var(--course-green)}
+#course .learningBody #player {margin:14px auto 10px}
+#course .learningBody #filmChapters {max-width:800px;margin:0 auto}
+#course .cultureControls {justify-content:flex-start;gap:10px 16px;border:0;margin-bottom:0}
+#course .cultureControls a:first-child {font-size:15px;color:var(--course-green);text-underline-offset:4px;margin-right:auto}
+#course .cultureControls :is(.cultureLibraryLink,button) {min-height:42px;padding:8px 12px;font-size:14px;border-radius:10px;background:var(--course-surface)}
+#course .readingTopics {margin-top:0}
+#course .learningBody .practiceLinks a {text-align:left}
+#course .learningBody .editorialFigure {background:#fbfcf7}
+#course .learningBody .practiceLinks {margin-block:20px}
+#course .learningBody summary {line-height:1.65}
+
+/* 地方种植与手记 */
+:is(#journal,#planting)>.solarPanel {
+ display:grid;
+ align-items:center;
+ grid-template-columns:1fr auto;
+ gap:6px 18px;
+ padding:24px clamp(20px,3vw,44px);
+ margin-bottom:20px;
+ border:0;
+ border-radius:var(--course-radius);
+ background:linear-gradient(90deg,var(--solar-dark),color-mix(in srgb,var(--solar-dark) 68%,transparent) 60%,#19382c38),var(--solar-image) var(--solar-focal) 48%/cover;
+}
+:is(#journal,#planting)>.solarPanel .solar-label {color:#f6e6c1;letter-spacing:.12em}
+#journal>.solarPanel h1,#planting>.solarPanel h1 {font:700 clamp(33px,4vw,52px)/1.2 var(--serif);letter-spacing:.03em;margin:0;grid-column:1}
+#planting>.solarPanel p {margin:0;grid-column:1/-1;line-height:1.6}
+#journal .journalActions {grid-column:2;grid-row:1/3;justify-content:start;flex-wrap:wrap}
+#journal .journalActions a {padding:7px 13px;margin:0;border-radius:10px;background:#fffdf4;color:var(--course-green);text-decoration:none;font-size:15px}
+#journal .journalActions a:not(:last-child) {display:none}
+#journal .journalGrid,#planting .field-layout {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:20px;align-items:start;margin:0;padding:0}
+#journal .journalGrid>section,#planting .field-panel,#planting .field-method {background:var(--course-surface);padding:var(--course-pad);border:1px solid var(--course-line);box-shadow:none;border-radius:var(--course-radius);scroll-margin-top:20px}
+#journal .journalGrid h2,#planting .field-panel h2 {font:700 clamp(23px,2.1vw,30px)/1.35 var(--serif);margin:0}
+#journal form,#planting #fieldForm {display:grid;gap:14px}
+#journal form {margin-top:20px}
+#journal .noteFields,#journal .filters,#planting .field-fields {display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+#journal .filters {align-items:end;margin-top:18px;grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+#journal .journalGrid label,#planting label {gap:7px;color:#2a4335;font-size:15px;font-weight:600}
+#journal [for=noteText] {display:flex;justify-content:space-between;align-items:center;margin-bottom:-8px}
+#journal #noteLength {color:var(--course-muted);font-size:13px;font-weight:400}
+#journal #allNotes,#journal #fillNote,#planting #locate {
+ background:var(--course-surface);color:var(--course-green);
+ border:1px solid #becfbd;padding:8px 13px;border-radius:10px;min-height:44px;font-size:14px;text-decoration:none;
+}
+#journal .noteExamples {margin-top:20px;border-top:1px solid var(--course-line);padding-top:14px}
+#journal .noteExamples summary {cursor:pointer;color:var(--course-green)}
+#journal #journalPicture {margin-block:12px 0}
+#journal #entries {margin-bottom:0}
+#journal #entries li {display:grid;gap:6px 15px;grid-template-columns:84px 1fr auto;align-items:center;padding:16px 0;border-color:var(--course-line)}
+#journal #entries .emptyNotes {display:block;color:var(--course-muted);padding-block:25px}
+#journal #entries img {width:84px;height:68px;object-fit:cover;grid-column:1;grid-row:1/3;border-radius:9px}
+#journal #entries small {grid-column:2;letter-spacing:0;color:var(--course-muted)}
+#journal #entries p {grid-column:2/-1;margin:0}
+#journal #entries button {grid-row:1;grid-column:3;color:#92482d;border:0;padding:5px 0;min-height:34px}
+#planting .field-layout {grid-template-columns:minmax(310px,.8fr) minmax(0,1.3fr);align-items:stretch}
+#planting .field-panel h2 {line-height:1.5}
+#planting .field-panel #fieldPicture {margin:18px 0 0}
+#planting .field-panel #fieldPicture img {aspect-ratio:2.6}
+#planting .field-panel #fieldPicture figcaption {font-size:13px}
+#planting #fieldForm {align-content:start}
+#planting #plantStarters {margin:0}
+#planting #plantStarters button,#planting .field-alternatives button {border-color:#cedcc9;border-radius:9px;min-height:39px;font-size:14px;background:var(--course-soft)}
+#planting #plantStarters button:hover,#planting .field-alternatives button:hover,#planting #locate:hover,#journal #allNotes:enabled:hover,#journal #fillNote:hover {border-color:var(--course-green);background:#f4f7ec}
+#planting details.field-options {margin:0;padding:10px 14px;background:#f6f8ef;border:1px solid var(--course-line);border-radius:12px;box-shadow:none}
+#planting details[open] .field-fields {margin:14px 0 4px}
+#planting #cropSearch {justify-self:end}
+#planting .field-result {margin-top:20px;scroll-margin-top:20px}
+#planting .field-climate {padding:14px 18px}
+#planting .field-climate h4 {margin-top:0}
+#planting #planResult h3 {font:700 clamp(22px,2vw,31px)/1.4 var(--serif)}
+#planting .field-steps li {padding:16px 4px}
+#planting .field-steps li::marker {color:var(--course-warm);font-weight:700}
+#planting .field-method {margin-top:18px}
+
+/* 问答在右侧保持一块连续的读写区域，左侧只放候芽的互动 */
+#askPage .askLayout {display:grid;grid-template-columns:minmax(300px,.7fr) minmax(0,1.5fr);gap:22px;max-width:none;margin:0;padding:0;align-items:start}
+#askPage .askIntro,#askPage .chatArea {border:1px solid var(--course-line);border-radius:var(--course-radius);box-shadow:none;padding:var(--course-pad);min-width:0}
+#askPage .askIntro {background:linear-gradient(165deg,var(--solar-tint),#fffdf5 80%);text-align:center}
+#askPage .askIntro h1 {font-size:clamp(34px,3vw,46px);margin:0}
+#askPage .askIntro .solar-label {font-size:14px;color:var(--solar-ink);margin:3px 0}
+#askPage .houyaGestures {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#askPage .houyaGestures button,#askPage #examples button {border:1px solid #c8d7c3;border-radius:9px;background:#fffef9;font-size:14px;min-height:40px;padding:7px 4px;white-space:normal}
+#askPage .houyaGestures button:hover,#askPage #examples button:hover {background:#e7eedf;border-color:var(--course-green)}
+#askPage .houyaGestures button:last-child {background:var(--course-green);color:white}
+#askPage .houyaPractice,#askPage .houyaLeafCard {text-align:left}
+#askPage .askExamples {text-align:left;padding-top:10px;border-top:1px solid var(--course-line);margin-top:7px}
+#askPage .askExamples summary {font:550 15px/1.6 "Microsoft YaHei",sans-serif;margin:0;color:var(--course-green)}
+#askPage #examples {display:grid;gap:8px;margin:12px 0}
+#askPage #examples button {text-align:left;padding-inline:12px}
+#askPage .chatArea {background:var(--course-surface);padding:var(--course-pad);min-height:0}
+#askPage .chatHeading {align-items:center;margin-bottom:14px;flex-wrap:wrap}
+#askPage .chatHeading h2 {font-size:clamp(23px,2.2vw,30px);margin:0}
+#askPage .chatHeading #clearChat {padding:6px 10px;color:#814b34;border:1px solid #dfd8c4;border-radius:8px;font-size:14px;min-height:36px}
+.chatSettings {display:flex;flex-wrap:wrap;gap:8px 20px}
+#askPage .chatSettings label {display:flex;align-items:center;gap:8px;color:#304c3d;font-size:14px}
+#askPage .chatSettings select {padding:6px 10px;min-height:40px}
+#askPage #modeHint {margin:9px 0 12px}
+#askPage #askScope {border:0;display:flex;gap:12px;justify-content:space-between;padding:9px 12px;margin:0 0 10px;background:var(--solar-tint);border-radius:9px;font-size:14px}
+#askPage #transcript {padding:14px;min-height:260px;height:clamp(305px,40vh,540px);max-height:none;background:#f4f6ef;border:1px solid var(--course-line);border-radius:14px;overscroll-behavior:contain}
+#askPage #transcript .chatWelcome {width:min(100%,490px);max-width:none;text-align:left}
+#askPage .chatWelcome strong {font-size:23px;color:#203c32}
+#askPage #askStarters {display:grid;gap:8px;margin:14px 0 0}
+#askPage #askStarters button {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;background:var(--course-surface);border:1px solid #d5dfd0;border-radius:10px;font-size:15px;padding:9px 14px}
+#askPage #askStarters button::after {content:"↗";color:var(--course-green)}
+#askPage #askStarters button:hover {border-color:var(--course-green)}
+#askPage #transcript article {flex-shrink:0;line-height:1.8;width:min(95%,720px)}
+#askPage #transcript .you {width:fit-content;max-width:92%;background:#1d513f;border-radius:15px 4px 15px 15px}
+#askPage #transcript .reply {border-color:var(--course-line);background:white;border-radius:4px 15px 15px 15px}
+#askPage #transcript a {color:var(--course-green);padding:5px 0;text-underline-offset:4px}
+#askPage #askForm {display:grid;grid-template-columns:1fr auto;gap:8px 10px;padding:0;border:0;align-items:end}
+#askPage #askForm label {grid-column:1/-1;font-weight:600}
+#askPage #askInput {width:100%;resize:vertical;min-height:64px}
+#askPage #askForm button {min-width:94px;align-self:stretch}
+@media(max-width:1050px) {
+ #course[data-topic] .spread {grid-template-columns:minmax(0,1.4fr) minmax(314px,1fr)}
+ #course :is(#chapterNav,.learningNav) {gap:3px}
+ #course :is(#chapterNav,.learningNav) a {padding:8px 9px;font-size:14px}
+ #course #plantLink {grid-template-columns:1fr}
+ #askPage .askLayout {grid-template-columns:minmax(270px,.7fr) minmax(0,1.3fr);gap:16px}
+ #askPage .houyaGestures button {font-size:13px}
+ #journal .journalGrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #journal .filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #journal #allNotes {justify-self:start;min-height:38px;padding:5px 10px}
+ #journal .bookHeading {align-items:start;flex-wrap:wrap;gap:2px}
+ #journal #count {margin:0}
+}
+@media(max-width:870px) {
+ #course .seasonDesk {grid-template-columns:minmax(0,1fr) minmax(320px,.95fr);gap:14px}
+ #course .seasonDesk .hero {min-height:230px}
+ #course .calendar {padding:15px;gap:9px}
+ #course[data-topic] .spread,#journal .journalGrid,#planting .field-layout {grid-template-columns:1fr}
+ #course[data-topic] .spread>aside {position:static}
+ #course #plantLink {grid-template-columns:repeat(2,1fr)}
+ #course #chapterNav a[href$="/film"] {margin-left:0}
+ #journal .journalActions a:not(:last-child) {display:inline-block}
+ #journal .filters {grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+ #journal #allNotes {min-height:44px;padding:8px 14px}
+ #planting .field-layout #fieldPicture {display:none}
+ #askPage .chatSettings {display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.3fr);gap:10px}
+ #askPage .chatSettings label {display:grid;gap:4px;min-width:0}
+ #askPage .chatSettings select {width:100%}
+}
+@media(max-width:760px) {
+ :root :is(#course,#journal,#planting,#askPage) {padding-top:15px}
+ #askPage .askLayout {grid-template-columns:minmax(0,1fr)}
+ #askPage .askIntro {display:grid;grid-template-columns:minmax(0,1fr) 120px;align-items:center;text-align:left;gap:4px 8px}
+ #askPage .askIntro .spriteStage {grid-row:1/3;grid-column:2}
+ #askPage .askIntro .houyaStageArt {width:90px}
+ #askPage .askIntro .spriteStage figcaption {font-size:12px;padding:4px 6px}
+ #askPage .askIntro h1 {align-self:end}
+ #askPage .askIntro .solar-label {align-self:start}
+ #askPage .houyaGestures {margin:8px 0;gap:6px}
+ #askPage .houyaGestures button {min-height:38px;padding:5px 3px;font-size:14px}
+ #askPage .askExamples {margin:0;padding-top:8px}
+ #askPage #transcript {height:305px;min-height:0;padding:12px}
+ #askPage #askStarters button {font-size:14px;line-height:1.55}
+ #askPage #askForm button {min-width:0;padding:8px 14px}
+ #course .learningBody {padding-inline:17px}
+ #course .learningHero {min-height:155px}
+ #course .learningHero h1 {font-size:31px}
+ #course :is(#chapterNav,.learningNav) {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scroll-padding-inline:8px;overscroll-behavior-inline:contain}
+ #course :is(#chapterNav,.learningNav) a {flex:none;white-space:nowrap;font-size:14px}
+ #course .cultureControls {gap:8px 12px}
+ #course .cultureControls a:first-child {flex-basis:100%}
+ #course .cultureControls label {font-size:14px}
+ #course .cultureControls button {font-size:13px}
+}
+@media(max-width:700px) {
+ #course .seasonDesk {grid-template-columns:1fr;gap:0}
+ #course .seasonDesk .hero {min-height:174px;border-radius:18px 18px 0 0}
+ #course .hero .intro {gap:3px;padding:20px 22px}
+ #course .hero .intro small {font-size:12px}
+ #course .hero .intro h1 {font-size:54px}
+ #course .calendar {border-radius:0 0 18px 18px;padding:12px 14px 10px}
+ #course .calendarTitle {display:none}
+ #course #seasons {gap:4px}
+ #course #terms {gap:6px}
+ #course #terms button {min-height:38px;padding:4px}
+ #course .calendar .turn button {min-height:34px}
+ #course .spread>article,#course .spread>aside {padding:17px}
+ #course #topicPath>div:first-child {padding:14px}
+ #course #topicPath h3 {font-size:19px}
+ #course #storyExtras .cultureCardGrid {grid-template-columns:1fr}
+ #course #steps li {display:grid;gap:4px}
+ #course .artPair {grid-template-columns:1fr}
+ #course .editorialFigure img {aspect-ratio:2.2}
+ #course #chapterNav {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible}
+ #course #chapterNav a {padding:7px 5px;text-align:center;justify-content:center;white-space:normal;line-height:1.5;color:var(--course-green);border:1px solid var(--course-line);background:var(--course-surface)}
+ #course[data-topic=farm] #chapterNav {grid-template-columns:repeat(4,1fr)}
+ #course[data-topic=farm] #chapterNav a[href$='/task'] {grid-column:span 2}
+ #course[data-topic=story] #chapterNav {grid-template-columns:repeat(2,1fr)}
+ #course .learningNav {flex-wrap:wrap;overflow:visible}
+ #course .learningNav a {white-space:normal}
+ #course .learningNav a[href$='/film'] {margin-left:0}
+ #journal>.solarPanel,#planting>.solarPanel {padding:20px}
+ #journal .journalActions {grid-column:1/-1;grid-row:auto}
+ #journal .journalActions a {font-size:14px;padding:6px 10px}
+}
+@media(max-width:500px) {
+ #course .learningHero h1 {font-size:28px}
+ #course .learningHero {padding:20px}
+ #course .cultureReading .cultureOpening {display:block}
+ #course .cultureReading .editorialFigure {margin-top:16px}
+ #course .filmButtons #local {width:100%}
+ #journal .filters {grid-template-columns:1fr 1fr}
+ #journal #allNotes {grid-column:1/-1;justify-self:stretch;min-height:38px}
+ #journal #entries li {grid-template-columns:1fr auto;gap:5px}
+ #journal #entries img {display:none}
+ #journal #entries small,#journal #entries p {grid-column:1}
+ #journal #entries button {grid-column:2}
+ #planting .field-panel #cropSearch {width:100%}
+ #planting details[open] .field-fields {grid-template-columns:1fr}
+ #askPage .askIntro {grid-template-columns:minmax(0,1fr) 110px}
+ #askPage #askForm button {padding-inline:12px}
+}
+@media(max-width:380px) {
+ #course[data-topic=farm] #chapterNav {grid-template-columns:repeat(3,1fr)}
+ #course[data-topic=farm] #chapterNav a[href$='/film'] {grid-column:span 2}
+ #course[data-topic=farm] #chapterNav a[href$='/task'] {grid-column:auto}
+ #journal .noteFields,#planting .field-fields {grid-template-columns:1fr}
+ #journal .noteActions,.locationHeading {flex-wrap:wrap}
+ #askPage .chatSettings {grid-template-columns:1fr}
+ #askPage #askInput {grid-column:1/-1}
+ #askPage #askForm button {grid-column:1/-1;width:100%}
+}
+@media print {
+ :root :is(#course,#journal,#planting,#askPage) {width:100%;padding:0}
+ #course .learningHero {min-height:0;padding:0}
+ #course .learningHero h1 {font-size:23pt}
+ #course .learningBody {border:0;padding:0}
+}
+
+
+#filmShelf{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:800px;margin:12px auto 22px}
+#filmShelf label{display:flex;align-items:center;gap:12px}
+#filmShelf a,#filmShelf select{padding:9px 14px;border:1px solid #cbd8ca;border-radius:12px;color:#184d3b;background:#fffef9;font-size:15px;text-decoration:none}
+#filmShelf a:hover,#filmShelf a:focus-visible{background:#184d3b;color:white}
+#course #player video{aspect-ratio:16/9;object-fit:contain;width:100%;display:block}
+
