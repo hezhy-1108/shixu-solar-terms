@@ -234,7 +234,18 @@ const server = http.createServer(async(req,res)=>{
       return res.end(name==='account.html'?readAuthPage(name):fs.readFileSync(path.join(base,'public',name)))
     }
     json(404,{error:'未找到'})
-  }catch(e){json(e.status||500,{error:e.status?e.message:'读写失败'})}
+  }catch(e){
+    if(e.status)return json(e.status,{error:e.message})
+    const reference=require('node:crypto').randomUUID()
+    // Log diagnostic fields only. Request bodies, cookies and error messages may contain private data.
+    console.error('[时序服务异常]',JSON.stringify({
+      time:new Date().toISOString(),reference,method:req.method,
+      route:(req.url||'').split('?')[0],type:e.name,
+      code:e.code,syscall:e.syscall,path:e.path,dest:e.dest,
+      frames:typeof e.stack==='string'?e.stack.split('\n').filter(line=>/^\s+at /.test(line)):[]
+    },null,2))
+    json(500,{error:'操作失败，请查看运行服务的终端中的「时序服务异常」日志。错误编号：'+reference})
+  }
 })
 server.listen(Number(process.env.PORT||3001),'127.0.0.1',()=>console.log('时序已启动 http://127.0.0.1:'+server.address().port))
 
